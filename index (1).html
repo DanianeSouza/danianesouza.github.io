@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniane Souza — Developer</title>
+<meta name="description" content="Daniane Souza — Developer de Software Júnior no Porto. Laravel, React, Flutter e qualidade de software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, editorial — a junior developer who already works with rigour
+   IDEA: a well-set journal profile; the career path drawn as a route from Brazil to software
+   PICTURE: the "route" — eight stations on one line, past solid, the 2027 internship still dashed
+   COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8; Spectral 500 titles, Inter text
+   LAYOUT: one reading column, wide bands for the route and projects, stacks below 760px */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);
+  --soft:light-dark(#5d6068,#a3a6b6);--line:light-dark(#e4e4ea,#262a3d);
+  --accent:light-dark(#1d2bd8,#9aa4ff);--tint:light-dark(#f3f4fd,#151a33);
+  --br:light-dark(#0f8a4a,#5fd39a);--pt:light-dark(#c2410c,#ff9a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,18px)}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:28px}
+h3{font-size:24px}
+.lede{font-size:clamp(18px,2vw,21px);max-width:62ch;color:var(--ink)}
+.muted{color:var(--soft)}
+html[data-lang=pt] .en,html[data-lang=en] .pt{display:none!important}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,18px);max-width:1280px;margin:0 auto}
+.brand{font-family:Spectral,serif;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--accent)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 13px Inter,sans-serif;border:0;background:none;color:var(--soft);min-width:44px;min-height:34px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* hero */
+.hero{padding-top:clamp(40px,7vw,96px)}
+.role{font-size:18px;color:var(--accent);font-weight:600;margin:0 0 14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+
+/* route */
+.route{background:var(--tint)}
+.stops{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative}
+.stops::before{content:"";position:absolute;left:0;right:0;top:58px;height:3px;background:linear-gradient(90deg,var(--br) 0 31%,var(--pt) 31% 69%,var(--accent) 69% 75%,transparent 75%)}
+.stops::after{content:"";position:absolute;left:75%;right:11%;top:58px;border-top:3px dashed var(--accent)}
+.stop{padding:0 10px 0 0;position:relative}
+.yr{font-family:Spectral,serif;font-size:30px;line-height:1;display:block;height:40px}
+.dot{display:block;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--c,var(--accent));margin:9px 0 14px;position:relative;z-index:1}
+.stop b{display:block;font-size:15px;line-height:1.3}
+.stop span.p{font-size:13.5px;color:var(--soft);display:block;margin-top:4px}
+.stop.future .dot{border-style:dashed}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(18px,4vw,56px);padding:30px 0;border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.meta{font-size:14.5px;color:var(--soft)}
+.meta .tag{display:inline-block;margin:10px 6px 0 0;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:13.5px}
+.proj p{margin:0 0 10px;max-width:64ch}
+.proj .links a{font-weight:600;margin-right:16px}
+
+/* skills + experience */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols h3{font-size:20px;margin-bottom:8px}
+.cols p{margin:0;color:var(--soft)}
+.xp{list-style:none;padding:0;margin:0}
+.xp li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.xp .when{color:var(--soft);font-size:14.5px;white-space:nowrap}
+.xp strong{font-weight:600}
+.xp p{margin:4px 0 0;color:var(--soft);max-width:64ch}
+
+/* quote band */
+.story{background:var(--ink);color:var(--bg)}
+.story blockquote{margin:0;font-family:Spectral,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.2;max-width:28ch;text-wrap:balance}
+.story p{color:color-mix(in srgb,var(--bg) 75%,var(--ink));max-width:60ch;margin-top:20px}
+
+/* contact */
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:760px){
+  .stops{grid-template-columns:1fr;padding-left:30px}
+  .stops::before{left:8px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--br) 0 31%,var(--pt) 31% 69%,var(--accent) 69% 80%,transparent 80%)}
+  .stops::after{left:8px;right:auto;top:80%;bottom:40px;border-top:0;border-left:3px dashed var(--accent)}
+  .stop{padding:0 0 22px}
+  .yr{height:auto;font-size:24px}
+  .dot{position:absolute;left:-30px;top:2px;margin:0}
+  .proj,.cols{grid-template-columns:1fr}
+  .xp li{grid-template-columns:1fr;gap:2px}
+  nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap;flex:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .stop{opacity:0;transform:translateY(8px);animation:in .6s ease forwards}
+  @keyframes in{to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="#top">Daniane Souza</a>
+  <nav aria-label="Secções">
+    <a href="#projetos"><span class="pt">Projetos</span><span class="en">Projects</span></a>
+    <a href="#experiencia"><span class="pt">Experiência</span><span class="en">Experience</span></a>
+    <a href="#competencias"><span class="pt">Competências</span><span class="en">Skills</span></a>
+    <a href="#contacto"><span class="pt">Contacto</span><span class="en">Contact</span></a>
+    <a href="hangar/">Hangar</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-l="pt" aria-pressed="true">PT</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="wrap">
+  <p class="role"><span class="pt">Developer de Software Júnior · Porto</span><span class="en">Junior Software Developer · Porto</span></p>
+  <h1><span class="pt">Da qualidade aeronáutica para a qualidade de software.</span><span class="en">From aircraft quality to software quality.</span></h1>
+  <p class="lede" style="margin-top:22px">
+    <span class="pt">Sou a Daniane. Monto componentes de avião na Airbus Atlantic Portugal e estudo Desenvolvimento de Software no ISTEC Porto. Construo aplicações web com Laravel e React, apps mobile com Flutter e Supabase — sempre com o rigor de quem aprendeu que um defeito não pode chegar ao cliente.</span>
+    <span class="en">I'm Daniane. I build aircraft components at Airbus Atlantic Portugal and study Software Development at ISTEC Porto. I build web apps with Laravel and React and mobile apps with Flutter and Supabase — with the rigour of someone who learned that a defect must never reach the customer.</span>
+  </p>
+  <div class="cta">
+    <a class="btn main" href="#projetos"><span class="pt">Ver projetos</span><span class="en">See projects</span></a>
+    <!-- Quando o CV estiver pronto, coloca cv-daniane-souza.pdf na raiz do repositório e descomenta:
+    <a class="btn" href="cv-daniane-souza.pdf"><span class="pt">Descarregar CV</span><span class="en">Download CV</span></a> -->
+    <a class="btn" href="https://github.com/DanianeSouza">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/daniane-souza-951142231/">LinkedIn</a>
+  </div>
+</div></section>
+
+<section class="band route" aria-labelledby="rota"><div class="wrap">
+  <h2 id="rota"><span class="pt">O meu percurso</span><span class="en">My route</span></h2>
+  <ol class="stops" id="stops"></ol>
+  <div class="legend">
+    <span><i style="background:var(--br)"></i><span class="pt">Brasil — atendimento, vendas, administração</span><span class="en">Brazil — customer service, sales, admin</span></span>
+    <span><i style="background:var(--pt)"></i><span class="pt">Portugal — indústria e qualidade</span><span class="en">Portugal — industry and quality</span></span>
+    <span><i style="background:var(--accent)"></i><span class="pt">Software</span><span class="en">Software</span></span>
+  </div>
+</div></section>
+
+<section class="band" id="projetos"><div class="wrap">
+  <h2><span class="pt">Projetos</span><span class="en">Projects</span></h2>
+  <div id="projects"></div>
+</div></section>
+
+<section class="band story"><div class="wrap">
+  <blockquote><span class="pt">Numa linha de produção aeronáutica, cada passo é registado e verificado. É assim que escrevo código.</span><span class="en">On an aircraft production line, every step is logged and checked. That is how I write code.</span></blockquote>
+  <p><span class="pt">Antes do software trabalhei em atendimento ao público e telefónico, vendas, marketing, logística e administração. Por isso falo bem com clientes, percebo requisitos e organizo equipas — sou team leader em dois projetos de grupo do curso.</span><span class="en">Before software I worked in front-desk and phone customer service, sales, marketing, logistics and administration. So I talk to clients easily, understand requirements and organise teams — I'm team leader in two course group projects.</span></p>
+</div></section>
+
+<section class="band" id="competencias"><div class="wrap">
+  <h2><span class="pt">Competências</span><span class="en">Skills</span></h2>
+  <div class="cols">
+    <div><h3>Web &amp; mobile</h3><p>PHP · Laravel · C# · JavaScript · TypeScript · React · Node.js · Flutter · Dart · HTML · CSS</p></div>
+    <div><h3><span class="pt">Dados &amp; APIs</span><span class="en">Data &amp; APIs</span></h3><p>MySQL · SQL Server · Firebase · Supabase · Postman · Insomnia</p></div>
+    <div><h3><span class="pt">Qualidade &amp; processo</span><span class="en">Quality &amp; process</span></h3><p><span class="pt">Testes de software · testes BLoC · revisão de código · Git e GitHub Projects · Scrum · SRS · UML · Figma</span><span class="en">Software testing · BLoC tests · code review · Git and GitHub Projects · Scrum · SRS · UML · Figma</span></p></div>
+  </div>
+  <p class="muted" style="margin-top:28px"><span class="pt">Línguas: português (nativo), espanhol (B2, perto de C1), inglês (A2, em aprendizagem), francês (leitura de documentação técnica). Carta de condução A e B.</span><span class="en">Languages: Portuguese (native), Spanish (B2, close to C1), English (A2, improving), French (technical documentation reading). Driving licence A and B.</span></p>
+</div></section>
+
+<section class="band" id="experiencia" style="padding-top:0"><div class="wrap">
+  <h2><span class="pt">Experiência e formação</span><span class="en">Experience and education</span></h2>
+  <ul class="xp" id="xp"></ul>
+</div></section>
+
+<section class="band route" id="contacto"><div class="wrap">
+  <h2><span class="pt">Vamos falar?</span><span class="en">Let's talk</span></h2>
+  <p class="lede"><span class="pt">Procuro estágio curricular de 6 meses em 2027 e a primeira oportunidade como developer júnior numa empresa de software no Porto (presencial ou híbrido).</span><span class="en">I'm looking for a 6-month curricular internship in 2027 and a first junior developer role at a software company in Porto (on-site or hybrid).</span></p>
+  <div class="contact" id="contactLinks">
+    <a class="btn main" href="https://www.linkedin.com/in/daniane-souza-951142231/">LinkedIn</a>
+    <a class="btn" href="https://github.com/DanianeSouza">GitHub</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Daniane Souza</span>
+  <a href="hangar/"><span class="pt">Ver a versão criativa: Hangar</span><span class="en">See the creative version: Hangar</span></a>
+</div></footer>
+
+<script>
+{
+  // ✎ Coloca aqui o teu email para aparecer o botão de contacto
+  const EMAIL = "";
+
+  const T = (pt, en) => `<span class="pt">${pt}</span><span class="en">${en}</span>`;
+
+  const stops = [
+    ["2018", T("Assistente administrativa e comercial","Admin and sales assistant"), "ControlCert · Brasil", "var(--br)"],
+    ["2021", T("Eventos de Natal com crianças","Christmas events for kids"), "Governo do Paraná", "var(--br)"],
+    ["2022", T("Logística e administração","Logistics and admin"), "Siderquímica · Brasil", "var(--br)"],
+    ["2022", T("Mudança para Portugal","Moved to Portugal"), T("Estafeta","Delivery driver"), "var(--pt)"],
+    ["2023", T("Operadora de qualidade","Quality operator"), "Sonae", "var(--pt)"],
+    ["2024", T("Produção aeronáutica","Aircraft production"), "CENFIM · Airbus Atlantic", "var(--pt)"],
+    ["2025", T("Começo em software","Start in software"), "CTeSP · ISTEC Porto", "var(--accent)"],
+    ["2027", T("Estágio + developer júnior","Internship + junior dev"), T("A tua empresa?","Your company?"), "var(--accent)", true]
+  ];
+  document.getElementById('stops').innerHTML = stops.map((s,i)=>`
+    <li class="stop${s[4]?' future':''}" style="--c:${s[3]};animation-delay:${i*90}ms">
+      <span class="yr">${s[0]}</span><span class="dot"></span><b>${s[1]}</b><span class="p">${s[2]}</span>
+    </li>`).join('');
+
+  const repo = "https://github.com/DanianeSouza/";
+  const projects = [
+    {t:T("Software de Gestão de Biblioteca","Library Management Software"), year:"2026–2027",
+     tags:["Flutter","BLoC","Supabase","Clean Architecture"], role:T("Team leader · equipa de 4","Team leader · team of 4"),
+     d:T("App para uma biblioteca municipal gerir coleção, leitores e empréstimos. Organizo a equipa por papéis (design, base de dados, segurança, revisão), crio as tarefas no GitHub Projects e mantenho a documentação tipo SRS e os diagramas UML no repositório.",
+         "App for a municipal library to manage its collection, members and loans. I organise the team by roles (design, database, security, review), create the tasks on GitHub Projects and keep the SRS-style documentation and UML diagrams in the repository."),
+     links:[["Repositório / Repo", repo+"Software_de_Gest-o_de_Biblioteca"]]},
+    {t:T("Plataforma de Alojamento Estudantes ISTEC","ISTEC Student Housing Platform"), year:"2026",
+     tags:["Laravel","Inertia","React","MySQL"], role:T("Team leader · equipa de 4","Team leader · team of 4"),
+     d:T("Liga estudantes a quartos e casas perto do campus. Trabalho em 4 sprints: requisitos, user stories, UML, arquitetura e modelo de dados (uma moradia pode ter vários anúncios). Sem dados financeiros no site, por decisão de privacidade.",
+         "Connects students with rooms and houses near campus. Built in 4 sprints: requirements, user stories, UML, architecture and data model (one property, many listings). No financial data on the site, by privacy decision."),
+     links:[]},
+    {t:"GameCat", year:"2026", tags:["Laravel","Blade","MySQL","React / Vite"], role:T("Individual","Solo"),
+     d:T("Começou como Xbox CRM na UC de Testes e Qualidade de Software: catálogo de estúdios e jogos com avaliações de utilizadores. Agora estou a transformá-lo num catálogo de jogos multiplataforma, com novo design feito a partir de protótipos no Figma.",
+         "Started as Xbox CRM for the Software Testing and Quality course: a catalogue of studios and games with user reviews. I'm now turning it into a multi-platform games catalogue, with a new design based on Figma prototypes."),
+     links:[]},
+    {t:T("Projetos de QA: Clínica, Novelo e Cartucho","QA projects: Clinic, Novelo and Cartucho"), year:"2026",
+     tags:["HTML","CSS","JavaScript","GitHub Pages"], role:T("Individual","Solo"),
+     d:T("Para a UC de Testes e Qualidade criei aplicações com defeitos colocados de propósito, para um colega encontrar e corrigir: um site de marcações de uma clínica veterinária, um bichinho virtual (Novelo) e uma arcada de jogos (Cartucho).",
+         "For the Testing and Quality course I built apps with intentionally planted defects for a classmate to find and fix: a vet clinic booking site, a virtual pet (Novelo) and a games arcade (Cartucho)."),
+     links:[["Novelo", repo+"Projeto_Novelo"],["Cartucho", repo+"Projeto_Cartucho"],[T("Clínica","Clinic"), repo+"Projeto_Clinica_Erros"]]},
+    {t:T("RPG de ação 2D","2D action RPG"), year:T("em curso","in progress"), tags:["Game design","Pixel art","JavaScript"], role:T("Projeto pessoal","Personal project"),
+     d:T("Jogo em pixel art com combate em tempo real, modo automático, classes de heróis, equipamento e progressão. Faço o documento de design, os sistemas e a implementação; testo-o com o meu irmão.",
+         "Pixel-art game with real-time combat, auto mode, hero classes, equipment and progression. I write the design document, the systems and the implementation; my brother is my play-tester."),
+     links:[]}
+  ];
+  document.getElementById('projects').innerHTML = projects.map(p=>`
+    <article class="proj">
+      <div class="meta"><h3 style="color:var(--ink)">${p.t}</h3>
+        <div style="margin-top:8px">${p.year} · ${p.role}</div>
+        <div>${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
+      <div><p>${p.d}</p>${p.links.length?`<div class="links">${p.links.map(l=>`<a href="${l[1]}">${l[0]} →</a>`).join('')}</div>`:''}</div>
+    </article>`).join('');
+
+  const xp = [
+    [T("jun. 2024 – atual","Jun 2024 – now"), T("Operadora de Produção","Production Operator"), "Airbus Atlantic Portugal",
+     T("Produção de componentes aeronáuticos segundo guias técnicos em francês e normas de qualidade exigentes, com registo e rastreabilidade de cada operação.","Aircraft component production following technical guides in French and strict quality standards, logging and tracing every operation.")],
+    [T("out. 2025 – ago. 2027","Oct 2025 – Aug 2027"), T("CTeSP em Desenvolvimento de Software","CTeSP in Software Development"), "ISTEC Porto",
+     T("Inclui estágio curricular de 6 meses. Computação Móvel, Testes e Qualidade de Software, Gestão de Projetos, Programação Web.","Includes a 6-month curricular internship. Mobile Computing, Software Testing and Quality, Project Management, Web Programming.")],
+    [T("fev. – jun. 2024","Feb – Jun 2024"), T("Formação em Produção Aeronáutica","Aircraft Production Training"), "CENFIM Trofa", ""],
+    [T("jun. – dez. 2023","Jun – Dec 2023"), T("Operadora de Qualidade","Quality Operator"), "Sonae",
+     T("Controlo e inspeção de qualidade, identificação e registo de não conformidades.","Quality control and inspection, finding and logging non-conformities.")],
+    ["2022", T("Estafeta","Delivery driver"), "Portugal", ""],
+    [T("jan. – jul. 2022","Jan – Jul 2022"), T("Júnior de Logística e Administração","Junior Logistics and Admin Assistant"), T("Siderquímica · Brasil","Siderquímica · Brazil"),
+     T("Logística, administração, apoio financeiro e à qualidade, atendimento ao público.","Logistics, administration, finance and quality support, customer service.")],
+    [T("nov. – dez. 2021","Nov – Dec 2021"), T("Animadora de evento","Event host"), T("Casa do Papai Noel · Governo do Paraná","Santa's House · Paraná Government"), ""],
+    [T("2018 – dez. 2021","2018 – Dec 2021"), T("Assistente Administrativa e Comercial","Admin and Sales Assistant"), T("ControlCert · Brasil","ControlCert · Brazil"),
+     T("Administração, atendimento ao público e telefónico, vendas e marketing.","Administration, front-desk and phone service, sales and marketing.")],
+    ["2021", T("Ensino Secundário completo","Secondary education completed"), T("Brasil","Brazil"), ""]
+  ];
+  document.getElementById('xp').innerHTML = xp.map(x=>`
+    <li><span class="when">${x[0]}</span><div><strong>${x[1]}</strong> · ${x[2]}${x[3]?`<p>${x[3]}</p>`:''}</div></li>`).join('');
+
+  if (EMAIL) {
+    const a = document.createElement('a');
+    a.className = 'btn'; a.href = 'mailto:' + EMAIL; a.textContent = EMAIL;
+    document.getElementById('contactLinks').prepend(a);
+  }
+
+  const setLang = l => {
+    document.documentElement.dataset.lang = l; document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.l===l));
+    try { localStorage.setItem('ds-lang', l); } catch(e) {}
+  };
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+  try { const s = localStorage.getItem('ds-lang'); if (s) setLang(s); } catch(e) {}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangar — Daniane Souza</title>
+<meta name="description" content="Hangar: o portfolio criativo da Daniane Souza — cada projeto é uma peça de um avião.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful but precise — an engineer's drawing with handwritten notes in the margin
+   IDEA: a technical blueprint of an aircraft; every part of the plane is one of her projects
+   PICTURE: the plane seen from above, drawn in white lines; lettered parts open a work order
+   COLOUR and TYPE: blueprint cobalt ground, chalk white lines, inspection-stamp red; Barlow Condensed + Architects Daughter notes
+   LAYOUT: drawing title block, plane + work order side by side, then inspection sheet, logbook, tool board */
+:root{color-scheme:dark;--bg:#1c4aa6;--deep:#143a87;--line:#e8f0ff;--soft:#a9c2f2;--faint:rgba(232,240,255,.16);--stamp:#ff5b3d;--ok:#7ef0b4;--paper:#f4f1e8;--paperink:#1b2440}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color:var(--line);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--faint) 1px,transparent 1px),linear-gradient(90deg,var(--faint) 1px,transparent 1px),
+    linear-gradient(rgba(232,240,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(232,240,255,.06) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+a{color:var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,84px);font-weight:700}
+h2{font-size:clamp(32px,4vw,48px);margin-bottom:8px}
+.note{font-family:"Architects Daughter",cursive;color:var(--soft);font-size:17px}
+html[data-lang=pt] .en,html[data-lang=en] .pt{display:none!important}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px dashed var(--stamp);outline-offset:4px}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 92%,transparent);border-bottom:1px solid var(--faint);backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1320px;margin:0 auto}
+.brand{font:600 20px "Barlow Condensed",sans-serif;text-decoration:none;margin-right:auto;letter-spacing:.02em}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;color:var(--soft)}
+nav a:hover{color:var(--line)}
+.lang{display:inline-flex;border:1px solid var(--soft);border-radius:4px}
+.lang button{border:0;background:none;min-width:44px;min-height:36px;cursor:pointer;font-weight:600;color:var(--soft)}
+.lang button[aria-pressed=true]{background:var(--line);color:var(--deep)}
+
+/* title block */
+.title{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.title p{font-size:clamp(18px,2vw,21px);max-width:56ch;margin:18px 0 0}
+.block{border:1.5px solid var(--line);display:grid;grid-template-columns:1fr 1fr;font-size:14px}
+.block div{padding:9px 12px;border-top:1px solid var(--faint)}
+.block div:nth-child(odd){border-right:1px solid var(--faint)}
+.block div:nth-child(-n+2){border-top:0}
+.block small{display:block;color:var(--soft);font-size:13px}
+.block b{font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:600}
+
+/* hangar */
+.hangar{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:8px}
+.plane{position:relative;aspect-ratio:1000/640;width:100%}
+.plane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plane .shape{fill:rgba(232,240,255,.05);stroke:var(--line);stroke-width:2.2;stroke-linejoin:round}
+.plane .thin{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:6 6}
+.plane .dim{stroke:var(--soft);stroke-width:1;fill:none}
+.plane text{fill:var(--soft);font-family:"Architects Daughter",cursive;font-size:20px}
+.pin{cursor:pointer}
+.pin circle{fill:var(--deep);stroke:var(--line);stroke-width:2.5;transition:fill .2s}
+.pin text{fill:var(--line);font:700 26px "Barlow Condensed",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin:hover circle,.pin[aria-pressed=true] circle{fill:var(--stamp);stroke:var(--stamp)}
+.pin:focus{outline:none}.pin:focus-visible circle{stroke:var(--stamp);stroke-width:5}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.parts button{min-height:44px;padding:0 14px;border:1.5px solid var(--soft);border-radius:4px;background:transparent;cursor:pointer;font-weight:600;text-align:left}
+.parts button b{font-family:"Barlow Condensed",sans-serif;font-size:19px;margin-right:6px}
+.parts button[aria-pressed=true]{background:var(--line);color:var(--deep);border-color:var(--line)}
+
+/* work order tag */
+.tag{background:var(--paper);color:var(--paperink);border-radius:6px;padding:26px 24px 24px;position:relative;box-shadow:0 18px 40px rgba(5,15,45,.45)}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px #c9c3b0}
+.tag .head{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#5b6377;margin-top:14px;border-bottom:1.5px solid #1b244033;padding-bottom:8px}
+.tag h3{font-size:34px;margin:14px 0 4px}
+.tag .comp{font-family:"Architects Daughter",cursive;color:#3a4fa0;font-size:17px}
+.tag p{margin:12px 0}
+.tag dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:14px 0;font-size:15px}
+.tag dt{color:#5b6377}.tag dd{margin:0;font-weight:500}
+.checks{list-style:none;padding:0;margin:12px 0 0;font-size:15px}
+.checks li{padding:5px 0 5px 30px;position:relative;border-top:1px dashed #1b244030}
+.checks li::before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border:1.5px solid var(--paperink);border-radius:3px}
+.checks li.y::after{content:"";position:absolute;left:7px;top:10px;width:6px;height:11px;border:solid #c23b22;border-width:0 3px 3px 0;transform:rotate(40deg)}
+.stampmark{position:absolute;right:18px;top:84px;transform:rotate(-12deg);border:3px solid var(--stamp);color:var(--stamp);font:700 22px "Barlow Condensed",sans-serif;padding:2px 10px;border-radius:6px;letter-spacing:.06em;opacity:.9}
+.stampmark.wip{border-color:#c98a00;color:#c98a00}
+.tag .go{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#1c4aa6;margin-right:16px}
+
+/* inspection sheet */
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1.5px solid var(--line);margin-top:24px}
+.sheet div{padding:20px;border-left:1px solid var(--faint);border-top:1px solid var(--faint)}
+.sheet h3{font-size:24px;display:flex;gap:10px;align-items:center}
+.sheet h3::before{content:"✓";color:var(--ok);font-size:22px}
+.sheet p{margin:6px 0 0;color:var(--soft)}
+
+/* logbook */
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:15.5px}
+th{font:600 15px "Barlow Condensed",sans-serif;letter-spacing:.04em;color:var(--soft);text-align:left;border-bottom:1.5px solid var(--line);padding:8px 10px}
+td{padding:12px 10px;border-bottom:1px solid var(--faint);vertical-align:top}
+td.d{white-space:nowrap;font-family:"Barlow Condensed",sans-serif;font-size:18px}
+tr.next td{color:var(--stamp);font-weight:600}
+
+/* tool board */
+.board{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tool{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500}
+.tool.k{background:var(--line);color:var(--deep)}
+
+/* tower */
+.tower{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;border:1.5px dashed var(--line);padding:clamp(20px,3vw,40px);border-radius:8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:4px;border:1.5px solid var(--line);text-decoration:none;font-weight:600}
+.btn.main{background:var(--stamp);border-color:var(--stamp);color:#fff}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:900px){.hangar,.title,.tower{grid-template-columns:1fr}.sheet{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){
+  .sheet{grid-template-columns:1fr}
+  nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap;flex:none}
+  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--faint)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-size:13px}
+  .stack td:empty{display:none}
+  .plane text.lbl{display:none}
+  .stampmark{position:static;display:inline-block;transform:rotate(-4deg);margin-top:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .draw{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 2.4s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="#top">HANGAR · Daniane Souza</a>
+  <nav aria-label="Secções">
+    <a href="#hangar"><span class="pt">Projetos</span><span class="en">Projects</span></a>
+    <a href="#inspecao"><span class="pt">Inspeção</span><span class="en">Inspection</span></a>
+    <a href="#caderneta"><span class="pt">Caderneta</span><span class="en">Logbook</span></a>
+    <a href="#torre"><span class="pt">Contacto</span><span class="en">Contact</span></a>
+    <a href="../"><span class="pt">Versão clássica</span><span class="en">Classic version</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-l="pt" aria-pressed="true">PT</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</div></header>
+
+<main id="top">
+<section class="band"><div class="wrap title">
+  <div>
+    <p class="note" style="margin:0 0 6px"><span class="pt">desenho técnico · rev. 2026</span><span class="en">technical drawing · rev. 2026</span></p>
+    <h1><span class="pt">Monto aviões de dia. Construo software à noite.</span><span class="en">I build planes by day. I build software by night.</span></h1>
+    <p><span class="pt">Sou a Daniane: operadora de produção na Airbus Atlantic Portugal e estudante de Desenvolvimento de Software no ISTEC Porto. Neste hangar, cada peça do avião é um projeto meu — toca numa letra para abrir a ordem de trabalho.</span><span class="en">I'm Daniane: production operator at Airbus Atlantic Portugal and Software Development student at ISTEC Porto. In this hangar every part of the plane is one of my projects — tap a letter to open its work order.</span></p>
+  </div>
+  <div class="block" aria-label="Legenda do desenho">
+    <div><small><span class="pt">Autora</span><span class="en">Drawn by</span></small><b>Daniane Souza</b></div>
+    <div><small><span class="pt">Base</span><span class="en">Base</span></small><b>Porto, PT</b></div>
+    <div><small><span class="pt">Modelo</span><span class="en">Model</span></small><b>Junior Dev · DS-27</b></div>
+    <div><small><span class="pt">Entrada em serviço</span><span class="en">Entry into service</span></small><b><span class="pt">Estágio 2027</span><span class="en">Internship 2027</span></b></div>
+    <div><small><span class="pt">Motores</span><span class="en">Engines</span></small><b>Laravel · React</b></div>
+    <div><small><span class="pt">Línguas a bordo</span><span class="en">Languages on board</span></small><b>PT · ES · EN · FR</b></div>
+  </div>
+</div></section>
+
+<section class="band" id="hangar" style="padding-top:0"><div class="wrap">
+  <div class="hangar">
+    <div>
+      <div class="plane">
+        <svg viewBox="0 0 1000 640" role="img" aria-labelledby="planeT">
+          <title id="planeT">Planta de um avião visto de cima; cada letra é um projeto</title>
+          <g class="dim"><path d="M150 610 H840"/><path d="M150 600 v20 M840 600 v20"/></g>
+          <text x="420" y="600" class="lbl"><tspan class="pt">≈ 2 anos de voo</tspan><tspan class="en">≈ 2 years of flight</tspan></text>
+          <!-- wings -->
+          <path class="shape draw" d="M470 282 L380 40 L432 40 L610 282 Z"/>
+          <path class="shape draw" d="M470 358 L380 600 L432 600 L610 358 Z"/>
+          <!-- tailplane -->
+          <path class="shape draw" d="M210 292 L150 170 L182 170 L270 292 Z"/>
+          <path class="shape draw" d="M210 348 L150 470 L182 470 L270 348 Z"/>
+          <!-- fuselage -->
+          <path class="shape draw" d="M140 320 C140 296 170 282 230 282 L760 282 C830 282 880 300 905 320 C880 340 830 358 760 358 L230 358 C170 358 140 344 140 320 Z"/>
+          <!-- engines -->
+          <rect class="shape draw" x="470" y="150" width="96" height="40" rx="18"/>
+          <rect class="shape draw" x="470" y="450" width="96" height="40" rx="18"/>
+          <!-- details -->
+          <path class="thin" d="M230 320 H760"/>
+          <path class="thin" d="M820 304 l30 8 M820 336 l30 -8"/>
+          <path class="thin" d="M300 296 v48 M700 296 v48"/>
+          <text x="610" y="128" class="lbl"><tspan class="pt">motores testados</tspan><tspan class="en">tested engines</tspan></text>
+          <text x="40" y="150" class="lbl"><tspan class="pt">estabilizador</tspan><tspan class="en">stabiliser</tspan></text>
+          <text x="790" y="250" class="lbl"><tspan class="pt">cockpit</tspan><tspan class="en">cockpit </tspan></text>
+          <g id="pins"></g>
+        </svg>
+      </div>
+      <div class="parts" id="parts" role="group" aria-label="Peças / Parts"></div>
+    </div>
+    <article class="tag" id="tag" aria-live="polite"></article>
+  </div>
+</div></section>
+
+<section class="band" id="inspecao"><div class="wrap">
+  <h2><span class="pt">Ficha de inspeção da piloto</span><span class="en">Pilot inspection sheet</span></h2>
+  <p class="note"><span class="pt">o que trago da indústria e de 6 anos de trabalho antes do código</span><span class="en">what I bring from industry and 6 years of work before code</span></p>
+  <div class="sheet">
+    <div><h3><span class="pt">Rigor</span><span class="en">Rigour</span></h3><p><span class="pt">Instruções técnicas seguidas ao detalhe na produção aeronáutica.</span><span class="en">Technical instructions followed to the detail in aircraft production.</span></p></div>
+    <div><h3><span class="pt">Rastreabilidade</span><span class="en">Traceability</span></h3><p><span class="pt">Tudo registado: na fábrica e no Git.</span><span class="en">Everything logged: on the shop floor and in Git.</span></p></div>
+    <div><h3><span class="pt">Caça ao defeito</span><span class="en">Defect hunting</span></h3><p><span class="pt">Controlo de qualidade na Sonae e projetos de QA no curso.</span><span class="en">Quality control at Sonae and QA projects at school.</span></p></div>
+    <div><h3><span class="pt">Liderança</span><span class="en">Leadership</span></h3><p><span class="pt">Team leader em dois projetos de grupo de 4 pessoas.</span><span class="en">Team leader in two 4-person group projects.</span></p></div>
+    <div><h3><span class="pt">Falar com clientes</span><span class="en">Talking to clients</span></h3><p><span class="pt">Anos de atendimento, telefone, vendas e marketing.</span><span class="en">Years of front-desk, phone, sales and marketing.</span></p></div>
+    <div><h3><span class="pt">Adaptação</span><span class="en">Adaptability</span></h3><p><span class="pt">Novo país, nova indústria, nova carreira.</span><span class="en">New country, new industry, new career.</span></p></div>
+  </div>
+</div></section>
+
+<section class="band" id="caderneta"><div class="wrap">
+  <h2><span class="pt">Caderneta de voo</span><span class="en">Flight logbook</span></h2>
+  <table class="stack">
+    <thead><tr><th><span class="pt">Data</span><span class="en">Date</span></th><th><span class="pt">Posto</span><span class="en">Position</span></th><th><span class="pt">Base</span><span class="en">Base</span></th><th><span class="pt">Observações</span><span class="en">Notes</span></th></tr></thead>
+    <tbody id="log"></tbody>
+  </table>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2><span class="pt">Painel de ferramentas</span><span class="en">Tool board</span></h2>
+  <p class="note"><span class="pt">as preenchidas são as que mais uso</span><span class="en">filled ones are the ones I use most</span></p>
+  <div class="board" id="board"></div>
+</div></section>
+
+<section class="band" id="torre"><div class="wrap tower">
+  <div>
+    <h2><span class="pt">Torre de controlo</span><span class="en">Control tower</span></h2>
+    <p><span class="pt">Pronta para descolar: procuro estágio curricular de 6 meses em 2027 e a primeira oportunidade como developer júnior numa empresa de software no Porto.</span><span class="en">Ready for take-off: I'm looking for a 6-month curricular internship in 2027 and a first junior developer role at a software company in Porto.</span></p>
+  </div>
+  <div class="btns" id="tower">
+    <a class="btn main" href="https://www.linkedin.com/in/daniane-souza-951142231/">LinkedIn</a>
+    <a class="btn" href="https://github.com/DanianeSouza">GitHub</a>
+    <!-- <a class="btn" href="../cv-daniane-souza.pdf">CV (PDF)</a> -->
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Daniane Souza · Hangar</span><a href="../"><span class="pt">← Portfolio clássico</span><span class="en">← Classic portfolio</span></a></div></footer>
+
+<script>
+{
+  // ✎ Coloca aqui o teu email para aparecer na Torre de controlo
+  const EMAIL = "";
+  const T = (pt, en) => `<span class="pt">${pt}</span><span class="en">${en}</span>`;
+  const repo = "https://github.com/DanianeSouza/";
+
+  const parts = [
+    {k:"A", x:842, y:320, part:T("Cockpit — comando","Cockpit — command"),
+     t:T("Gestão de Biblioteca","Library Management"), status:"wip", period:"2026–2027",
+     stack:"Flutter · BLoC · Supabase", role:T("Team leader · equipa de 4","Team leader · team of 4"),
+     d:T("App para uma biblioteca municipal gerir coleção, leitores e empréstimos. É o cockpit porque aqui comando a equipa: papéis, tarefas no GitHub Projects e documentação no repositório.",
+         "App for a municipal library to manage its collection, members and loans. It's the cockpit because this is where I command the team: roles, GitHub Projects tasks and docs in the repository."),
+     checks:[[1,T("Requisitos e SRS","Requirements and SRS")],[1,T("Diagramas UML em draw.io","UML diagrams in draw.io")],[0,T("Backend Supabase com RLS","Supabase backend with RLS")],[0,T("Testes BLoC","BLoC tests")]],
+     links:[[T("Ver repositório","View repository"), repo+"Software_de_Gest-o_de_Biblioteca"]]},
+    {k:"B", x:360, y:320, part:T("Fuselagem — estrutura","Fuselage — structure"),
+     t:T("Alojamento Estudantes ISTEC","ISTEC Student Housing"), status:"wip", period:"2026",
+     stack:"Laravel · Inertia · React · MySQL", role:T("Team leader · equipa de 4","Team leader · team of 4"),
+     d:T("Plataforma que liga estudantes a quartos perto do campus. É a fuselagem: a arquitetura e o modelo de dados seguram tudo (uma moradia, vários anúncios).",
+         "Platform connecting students with rooms near campus. It's the fuselage: the architecture and data model hold everything together (one property, many listings)."),
+     checks:[[1,T("User stories e UML","User stories and UML")],[1,T("Modelo de dados","Data model")],[0,T("Sprints C e D","Sprints C and D")]], links:[]},
+    {k:"C", x:430, y:96, part:T("Asa — sustentação","Wing — lift"),
+     t:"GameCat", status:"wip", period:"2026",
+     stack:"Laravel · Blade · MySQL · React/Vite", role:T("Individual","Solo"),
+     d:T("Nasceu como Xbox CRM na UC de Testes e Qualidade. É a asa porque é o projeto que estou a fazer crescer sozinha: de catálogo Xbox para catálogo de jogos de todas as plataformas, com redesign no Figma.",
+         "Born as Xbox CRM for the Testing and Quality course. It's the wing because it's the project I'm growing on my own: from an Xbox catalogue to a games catalogue for every platform, redesigned in Figma."),
+     checks:[[1,T("Catálogo e avaliações","Catalogue and reviews")],[1,T("Entregue à UC","Delivered for the course")],[0,T("Novo design","New design")]], links:[]},
+    {k:"D", x:518, y:470, part:T("Motores — testados","Engines — tested"),
+     t:T("Projetos de QA","QA projects"), status:"ok", period:"2026",
+     stack:"HTML · CSS · JavaScript", role:T("Individual","Solo"),
+     d:T("Clínica veterinária, Novelo (bichinho virtual) e Cartucho (arcada): aplicações com defeitos de propósito para um colega encontrar e corrigir. São os motores — nenhum avião sai do hangar sem eles serem testados.",
+         "Vet clinic, Novelo (virtual pet) and Cartucho (arcade): apps with planted defects for a classmate to find and fix. They're the engines — no plane leaves the hangar until they're tested."),
+     checks:[[1,T("Defeitos planeados","Planned defects")],[1,T("Publicado no GitHub Pages","Published on GitHub Pages")],[1,T("Jogos corrigidos e organizados","Games fixed and tidied")]],
+     links:[["Novelo", repo+"Projeto_Novelo"],["Cartucho", repo+"Projeto_Cartucho"],[T("Clínica","Clinic"), repo+"Projeto_Clinica_Erros"]]},
+    {k:"E", x:190, y:200, part:T("Estabilizador — equilíbrio","Stabiliser — balance"),
+     t:T("RPG de ação 2D","2D action RPG"), status:"wip", period:T("em curso","in progress"),
+     stack:"JavaScript · Pixel art · Game design", role:T("Projeto pessoal","Personal project"),
+     d:T("O meu jogo: combate em tempo real, modo automático, classes de heróis e equipamento. É o estabilizador — o projeto criativo que me mantém equilibrada e a aprender todos os dias.",
+         "My own game: real-time combat, auto mode, hero classes and equipment. It's the stabiliser — the creative project that keeps me balanced and learning every day."),
+     checks:[[1,T("Documento de design","Design document")],[1,T("Combate e classes","Combat and classes")],[0,T("Multijogador","Multiplayer")]], links:[]}
+  ];
+
+  const pins = document.getElementById('pins'), list = document.getElementById('parts'), tag = document.getElementById('tag');
+  pins.innerHTML = parts.map((p,i)=>`<g class="pin" role="button" tabindex="0" data-i="${i}" aria-label="${p.k}"><circle cx="${p.x}" cy="${p.y}" r="24"/><text x="${p.x}" y="${p.y}">${p.k}</text></g>`).join('');
+  list.innerHTML = parts.map((p,i)=>`<button type="button" data-i="${i}"><b>${p.k}</b>${p.part}</button>`).join('');
+
+  const show = i => {
+    const p = parts[i];
+    tag.innerHTML = `
+      <div class="head"><span>${T("Ordem de trabalho","Work order")} DS-${p.k}</span><span>${p.period}</span></div>
+      <span class="stampmark ${p.status==='ok'?'':'wip'}">${p.status==='ok'?T("APROVADO","APPROVED"):T("EM MONTAGEM","IN ASSEMBLY")}</span>
+      <div class="comp">${p.part}</div>
+      <h3>${p.t}</h3>
+      <dl><dt>Stack</dt><dd>${p.stack}</dd><dt>${T("Função","Role")}</dt><dd>${p.role}</dd></dl>
+      <p>${p.d}</p>
+      <ul class="checks">${p.checks.map(c=>`<li class="${c[0]?'y':''}">${c[1]}</li>`).join('')}</ul>
+      ${p.links.length?`<div style="margin-top:12px">${p.links.map(l=>`<a class="go" href="${l[1]}">${l[0]} →</a>`).join('')}</div>`:''}`;
+    document.querySelectorAll('[data-i]').forEach(el=>el.setAttribute('aria-pressed', el.dataset.i==String(i)));
+  };
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    el.addEventListener('click',()=>show(+el.dataset.i));
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(+el.dataset.i); }});
+  });
+  show(0);
+
+  const log = [
+    [T("jun. 2024 →","Jun 2024 →"), T("Operadora de Produção","Production Operator"), "Airbus Atlantic Portugal", T("Componentes aeronáuticos, guias técnicos em francês, rastreabilidade","Aircraft components, technical guides in French, traceability")],
+    [T("out. 2025 →","Oct 2025 →"), T("Estudante CTeSP","CTeSP student"), "ISTEC Porto", T("Desenvolvimento de Software, fim em ago. 2027","Software Development, ends Aug 2027")],
+    [T("fev.–jun. 2024","Feb–Jun 2024"), T("Formação","Training"), "CENFIM Trofa", T("Produção aeronáutica","Aircraft production")],
+    [T("jun.–dez. 2023","Jun–Dec 2023"), T("Operadora de Qualidade","Quality Operator"), "Sonae", T("Inspeção e não conformidades","Inspection and non-conformities")],
+    ["2022", T("Estafeta","Delivery driver"), "Portugal", T("Chegada a Portugal","Arrival in Portugal")],
+    [T("jan.–jul. 2022","Jan–Jul 2022"), T("Júnior de Logística e Administração","Junior Logistics and Admin"), T("Siderquímica · Brasil","Siderquímica · Brazil"), T("Logística, financeiro, qualidade, atendimento","Logistics, finance, quality, customer service")],
+    [T("nov.–dez. 2021","Nov–Dec 2021"), T("Animadora de evento","Event host"), T("Governo do Paraná","Paraná Government"), T("Casa do Papai Noel, eventos com crianças","Santa's House, events for kids")],
+    [T("2018–2021","2018–2021"), T("Assistente Administrativa e Comercial","Admin and Sales Assistant"), T("ControlCert · Brasil","ControlCert · Brazil"), T("Administração, telefone, vendas, marketing","Admin, phone, sales, marketing")],
+    ["2021", T("Ensino Secundário completo","Secondary education completed"), T("Brasil","Brazil"), T("Concluído","Completed")]
+  ];
+  document.getElementById('log').innerHTML =
+    `<tr class="next"><td class="d">2027</td><td>${T("Estagiária / Developer júnior","Intern / Junior developer")}</td><td>${T("A tua empresa?","Your company?")}</td><td>${T("Próximo voo","Next flight")}</td></tr>` +
+    log.map(r=>`<tr><td class="d">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+  // label cells for the phone layout
+  const heads = [...document.querySelectorAll('.stack thead th')];
+  document.querySelectorAll('.stack tbody tr').forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l = heads[i].querySelector('.'+document.documentElement.dataset.lang).textContent));
+
+  const tools = [["PHP",1],["Laravel",1],["C#",1],["JavaScript",1],["TypeScript",1],["HTML / CSS",1],["React",1],["Node.js",1],["MySQL",1],["SQL Server",1],["Firebase",1],["Supabase",1],["Postman",1],["Insomnia",1],["Git / GitHub",1],["Flutter",1],["Dart",1],["Bootstrap",0],["Figma",0],["draw.io / UML",0],["Scrum",0]];
+  document.getElementById('board').innerHTML = tools.map(t=>`<span class="tool${t[1]?' k':''}">${t[0]}</span>`).join('');
+
+  if (EMAIL) {
+    const a = document.createElement('a'); a.className='btn'; a.href='mailto:'+EMAIL; a.textContent=EMAIL;
+    document.getElementById('tower').appendChild(a);
+  }
+
+  const setLang = l => {
+    document.documentElement.dataset.lang = l; document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.l===l));
+    document.querySelectorAll('.stack tbody tr').forEach(tr=>[...tr.cells].forEach((c,i)=>c.dataset.l = heads[i].querySelector('.'+l).textContent));
+    try { localStorage.setItem('ds-lang', l); } catch(e) {}
+  };
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+  try { const s = localStorage.getItem('ds-lang'); if (s) setLang(s); } catch(e) {}
+}
+</script>
+</body>
+</html>
