@@ -3,288 +3,469 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daniane Souza — Developer</title>
-<meta name="description" content="Daniane Souza — Developer de Software Júnior no Porto. Laravel, React, Flutter e qualidade de software.">
+<title>Daniane Souza · Junior Software Developer</title>
+<meta name="description" content="Portfólio de Daniane Souza, Junior Software Developer no Porto. Projetos em Laravel, C#/.NET, Node.js e Flutter.">
+<meta property="og:title" content="Daniane Souza · Junior Software Developer">
+<meta property="og:description" content="Projetos em Laravel, C#/.NET, Node.js e Flutter. À procura de estágio curricular em 2027.">
+<meta property="og:image" content="https://danianesouza.github.io/assets/img/og.png">
+<meta property="og:url" content="https://danianesouza.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234b33c4'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EDS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, confident, editorial — a junior developer who already works with rigour
-   IDEA: a well-set journal profile; the career path drawn as a route from Brazil to software
-   PICTURE: the "route" — eight stations on one line, past solid, the 2027 internship still dashed
-   COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8; Spectral 500 titles, Inter text
-   LAYOUT: one reading column, wide bands for the route and projects, stacks below 760px */
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);
-  --soft:light-dark(#5d6068,#a3a6b6);--line:light-dark(#e4e4ea,#262a3d);
-  --accent:light-dark(#1d2bd8,#9aa4ff);--tint:light-dark(#f3f4fd,#151a33);
-  --br:light-dark(#0f8a4a,#5fd39a);--pt:light-dark(#c2410c,#ff9a6b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Hallmark · genre: modern-minimal · macrostructure: Split Studio · theme: custom · enrichment: real screenshots · nav: N1b bordered bar · footer: Ft2 inline
+ * vibe: "precise indigo engineering, warm human tone" · paper oklch(98.6% 0.005 280) · accent oklch(50% 0.21 279) indigo
+ * display: Space Grotesk 600 · body: Inter 400 · mono: JetBrains Mono (detail only)
+ * axes: light / grotesk-sans / cool · pre-emit critique: P4 H5 E4 S4 R5 V4 */
+:root{
+  color-scheme:light dark;
+  --color-paper:light-dark(oklch(98.6% .005 280),oklch(16% .02 280));
+  --color-paper-2:light-dark(oklch(96.2% .012 280),oklch(20% .025 280));
+  --color-ink:light-dark(oklch(22% .05 280),oklch(94% .012 280));
+  --color-ink-2:light-dark(oklch(43% .03 280),oklch(76% .02 280));
+  --color-rule:light-dark(oklch(90% .014 280),oklch(29% .03 280));
+  --color-accent:light-dark(oklch(50% .21 279),oklch(76% .13 279));
+  --color-accent-ink:light-dark(oklch(99% 0 0),oklch(17% .04 280));
+  --color-accent-soft:light-dark(oklch(94% .035 279),oklch(26% .06 279));
+  --color-ok:light-dark(oklch(55% .14 155),oklch(76% .15 155));
+  --color-band:oklch(19% .04 280);
+  --color-band-2:oklch(24% .045 280);
+  --color-band-ink:oklch(95% .012 280);
+  --color-band-ink-2:oklch(76% .025 280);
+  --color-band-rule:oklch(33% .045 280);
+  --color-band-accent:oklch(78% .13 279);
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:104px;
+  --radius-sm:6px;--radius-md:10px;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--accent);text-underline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto}
-.band{padding:clamp(32px,5vw,72px) max(5vw,18px)}
-h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
-h1{font-size:clamp(40px,6vw,64px)}
-h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:28px}
-h3{font-size:24px}
-.lede{font-size:clamp(18px,2vw,21px);max-width:62ch;color:var(--ink)}
-.muted{color:var(--soft)}
-html[data-lang=pt] .en,html[data-lang=en] .pt{display:none!important}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font:400 16.5px/1.65 var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html[data-lang=pt] [lang=en],html[data-lang=en] [lang=pt]{display:none!important}
+a{color:var(--color-accent);text-underline-offset:4px;text-decoration-thickness:1px;transition:text-decoration-thickness .15s var(--ease-out)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);font-style:normal;margin:0;line-height:1.05;text-wrap:balance;overflow-wrap:anywhere;color:var(--color-ink)}
+h1{font-size:clamp(44px,7vw,84px);font-weight:600;letter-spacing:-.035em}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-.025em}
+h3{font-size:clamp(23px,2.4vw,30px);font-weight:600;letter-spacing:-.02em}
+p{margin:0}
+code,.mono{font-family:var(--font-mono);font-size:.86em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section{padding:var(--space-3xl) 0}
+@media (max-width:700px){section{padding:var(--space-2xl) 0}}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--space-md) var(--space-2xl);align-items:end;margin-bottom:var(--space-2xl)}
+.sec-head p{color:var(--color-ink-2);max-width:54ch}
+@media (max-width:820px){.sec-head{grid-template-columns:minmax(0,1fr);margin-bottom:var(--space-xl)}}
 
-/* header */
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,18px);max-width:1280px;margin:0 auto}
-.brand{font-family:Spectral,serif;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:var(--ink);text-decoration:none;font-size:15px}
-nav a:hover{color:var(--accent)}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.lang button{font:600 13px Inter,sans-serif;border:0;background:none;color:var(--soft);min-width:44px;min-height:34px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in oklch,var(--color-paper) 86%,transparent);backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid var(--color-rule)}
+.bar{display:flex;align-items:center;gap:var(--space-lg);min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:600 17px var(--font-display);letter-spacing:-.01em;color:var(--color-ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand b{display:grid;place-items:center;width:30px;height:30px;border-radius:var(--radius-sm);background:var(--color-accent);color:var(--color-accent-ink);font:600 13px var(--font-mono)}
+nav{display:flex;gap:var(--space-lg)}
+nav a{color:var(--color-ink-2);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--color-ink)}
+.tools{display:flex;gap:var(--space-sm);align-items:center}
+.seg{display:inline-flex;border:1px solid var(--color-rule);border-radius:var(--radius-sm);padding:3px;gap:2px}
+.seg button{font:500 13px var(--font-mono);border:0;background:none;color:var(--color-ink-2);min-width:40px;min-height:34px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--color-ink)}
+.seg button[aria-pressed=true]{background:var(--color-ink);color:var(--color-paper)}
+.icon-btn{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--color-rule);border-radius:var(--radius-sm);background:none;color:var(--color-ink);cursor:pointer}
+.icon-btn:hover{border-color:var(--color-ink-2)}
+.icon-btn svg{width:18px;height:18px}
+@media (max-width:880px){nav{display:none}}
 
 /* hero */
-.hero{padding-top:clamp(40px,7vw,96px)}
-.role{font-size:18px;color:var(--accent);font-weight:600;margin:0 0 14px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
-.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn:hover{transform:translateY(-1px)}
+.hero{padding:clamp(56px,8vw,112px) 0 var(--space-2xl)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--space-xl);align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font:500 14px var(--font-body);color:var(--color-ink-2);padding:6px 14px 6px 12px;border:1px solid var(--color-rule);border-radius:14px;margin-bottom:var(--space-lg)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--color-ok);box-shadow:0 0 0 4px color-mix(in oklch,var(--color-ok) 20%,transparent)}
+.role{font:500 clamp(19px,2.1vw,23px)/1.3 var(--font-display);color:var(--color-accent);margin:var(--space-md) 0 var(--space-lg);letter-spacing:-.01em}
+.lede{font-size:clamp(17px,1.6vw,19px);max-width:56ch;color:var(--color-ink-2)}
+.lede strong{color:var(--color-ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-xl)}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:var(--radius-sm);font:600 15px var(--font-body);text-decoration:none;white-space:nowrap;border:1px solid var(--color-rule);color:var(--color-ink);background:var(--color-paper);transition:border-color .15s var(--ease-out),transform .15s var(--ease-out)}
+.btn:hover{border-color:var(--color-ink-2);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
+.btn.primary:hover{background:color-mix(in oklch,var(--color-accent) 88%,var(--color-ink))}
+.btn svg{width:17px;height:17px;flex:none}
+.proof{margin:0;position:relative}
+.proof img{display:block;width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--color-rule);box-shadow:0 1px 2px oklch(20% .05 280 / .06),0 24px 48px -24px oklch(30% .12 280 / .35)}
+.proof figcaption{display:flex;justify-content:space-between;gap:var(--space-md);font-size:14px;color:var(--color-ink-2);margin-top:var(--space-sm)}
+.proof figcaption a{font-weight:600;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--space-3xl);border-top:1px solid var(--color-rule)}
+.facts div{padding:var(--space-lg) var(--space-lg) 0 0}
+.facts div+div{padding-left:var(--space-lg);border-left:1px solid var(--color-rule)}
+.facts dt{font:500 13px var(--font-mono);color:var(--color-ink-2)}
+.facts dd{margin:6px 0 0;font:500 17px/1.4 var(--font-display);letter-spacing:-.01em}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.facts{margin-top:var(--space-2xl)}}
+@media (max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}.facts div,.facts div+div{padding:var(--space-md) 0 0;border-left:0}}
 
-/* route */
-.route{background:var(--tint)}
-.stops{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative}
-.stops::before{content:"";position:absolute;left:0;right:0;top:58px;height:3px;background:linear-gradient(90deg,var(--br) 0 31%,var(--pt) 31% 69%,var(--accent) 69% 75%,transparent 75%)}
-.stops::after{content:"";position:absolute;left:75%;right:11%;top:58px;border-top:3px dashed var(--accent)}
-.stop{padding:0 10px 0 0;position:relative}
-.yr{font-family:Spectral,serif;font-size:30px;line-height:1;display:block;height:40px}
-.dot{display:block;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--c,var(--accent));margin:9px 0 14px;position:relative;z-index:1}
-.stop b{display:block;font-size:15px;line-height:1.3}
-.stop span.p{font-size:13.5px;color:var(--soft);display:block;margin-top:4px}
-.stop.future .dot{border-style:dashed}
-.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;font-size:14px;color:var(--soft)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+/* projetos */
+.project{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:var(--space-2xl) 0;border-top:1px solid var(--color-rule)}
+.project.flip .shots{order:2}
+.shots{display:grid;gap:var(--space-sm)}
+.shots figure{margin:0;border:1px solid var(--color-rule);border-radius:var(--radius-md);overflow:hidden;background:var(--color-paper-2)}
+.shots img{display:block;width:100%;height:auto}
+.shots .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-sm)}
+.shots figcaption{font-size:13px;color:var(--color-ink-2);padding:8px 12px;border-top:1px solid var(--color-rule)}
+.meta{font:500 13px/1.5 var(--font-mono);color:var(--color-ink-2);margin:var(--space-sm) 0 var(--space-lg)}
+.project p.desc{margin-bottom:var(--space-lg);color:var(--color-ink-2);font-size:17px}
+.project ul{margin:0 0 var(--space-lg);padding:0;list-style:none}
+.project li{position:relative;padding-left:22px;margin:8px 0}
+.project li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--color-accent)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--space-lg);padding:0;list-style:none}
+.project .stack li{margin:0;padding:3px 10px;font:500 12.5px var(--font-mono);border-radius:4px;background:var(--color-accent-soft);color:var(--color-ink)}
+.project .stack li::before{content:none}
+.links{display:flex;flex-wrap:wrap;gap:var(--space-lg);font-weight:600}
+@media (max-width:880px){.project{grid-template-columns:minmax(0,1fr)}.project.flip .shots{order:0}}
 
-/* projects */
-.proj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(18px,4vw,56px);padding:30px 0;border-top:1px solid var(--line)}
-.proj:last-child{border-bottom:1px solid var(--line)}
-.meta{font-size:14.5px;color:var(--soft)}
-.meta .tag{display:inline-block;margin:10px 6px 0 0;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:13.5px}
-.proj p{margin:0 0 10px;max-width:64ch}
-.proj .links a{font-weight:600;margin-right:16px}
+/* faixa escura: API */
+.band{background:var(--color-band);color:var(--color-band-ink);border-radius:var(--radius-md);padding:clamp(24px,4vw,56px);margin:var(--space-2xl) 0}
+.band .project{border-top:0;padding:0}
+.band h3{color:var(--color-band-ink)}
+.band .meta,.band p.desc{color:var(--color-band-ink-2)}
+.band .project li::before{background:var(--color-band-accent)}
+.band .project .stack li{background:var(--color-band-2);color:var(--color-band-ink)}
+.band a{color:var(--color-band-accent)}
+.checks{width:100%;border-collapse:collapse;font-size:15px;border:1px solid var(--color-band-rule);border-radius:var(--radius-md);overflow:hidden;background:var(--color-band-2)}
+.checks caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--color-band-ink-2);padding-top:var(--space-sm)}
+.checks th,.checks td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--color-band-rule);vertical-align:top}
+.checks th{font:500 12.5px var(--font-mono);color:var(--color-band-ink-2)}
+.checks tr:last-child td{border-bottom:0}
+.checks td:first-child{color:var(--color-band-ink)}
+.checks code{color:var(--color-band-accent);white-space:nowrap}
+.checks td:first-child::before{content:"✓";color:var(--color-ok);margin-right:10px;font-weight:700}
 
-/* skills + experience */
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.cols h3{font-size:20px;margin-bottom:8px}
-.cols p{margin:0;color:var(--soft)}
-.xp{list-style:none;padding:0;margin:0}
-.xp li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
-.xp .when{color:var(--soft);font-size:14.5px;white-space:nowrap}
-.xp strong{font-weight:600}
-.xp p{margin:4px 0 0;color:var(--soft);max-width:64ch}
+/* em curso */
+.now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md)}
+.now article{border:1px solid var(--color-rule);border-radius:var(--radius-md);padding:var(--space-lg) var(--space-lg) var(--space-xl);background:var(--color-paper)}
+.now .tag{display:block;font:500 12.5px var(--font-mono);color:var(--color-accent);margin-bottom:var(--space-md)}
+.now h3{font-size:22px;margin-bottom:var(--space-sm)}
+.now p{color:var(--color-ink-2);font-size:16px;margin-bottom:var(--space-md)}
+.now .meta{margin:0}
+@media (max-width:760px){.now{grid-template-columns:minmax(0,1fr)}}
 
-/* quote band */
-.story{background:var(--ink);color:var(--bg)}
-.story blockquote{margin:0;font-family:Spectral,serif;font-size:clamp(26px,3.4vw,40px);line-height:1.2;max-width:28ch;text-wrap:balance}
-.story p{color:color-mix(in srgb,var(--bg) 75%,var(--ink));max-width:60ch;margin-top:20px}
+/* competências */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--space-2xl);margin:0}
+.skills div{padding:var(--space-lg) 0;border-top:1px solid var(--color-rule);display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:var(--space-md)}
+.skills dt{font:600 16px var(--font-display)}
+.skills dd{margin:0;color:var(--color-ink-2)}
+@media (max-width:820px){.skills{grid-template-columns:minmax(0,1fr)}.skills div{grid-template-columns:minmax(0,1fr);gap:var(--space-xs)}}
 
-/* contact */
-.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
-footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* percurso */
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--space-2xl)}
+.group-title{font-size:20px;margin:0 0 var(--space-md)}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:var(--space-sm) var(--space-xl);padding:var(--space-md) 0;border-top:1px solid var(--color-rule)}
+.cols>div:last-child .timeline li{grid-template-columns:minmax(0,104px) minmax(0,1fr)}
+.timeline time{font:500 13px/1.9 var(--font-mono);color:var(--color-ink-2)}
+.timeline b{font-weight:600}
+.timeline .org{color:var(--color-ink-2)}
+.timeline p{color:var(--color-ink-2);font-size:15px;margin-top:2px}
+@media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.timeline li,.cols>div:last-child .timeline li{grid-template-columns:minmax(0,1fr);gap:0}}
 
-@media(max-width:760px){
-  .stops{grid-template-columns:1fr;padding-left:30px}
-  .stops::before{left:8px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--br) 0 31%,var(--pt) 31% 69%,var(--accent) 69% 80%,transparent 80%)}
-  .stops::after{left:8px;right:auto;top:80%;bottom:40px;border-top:0;border-left:3px dashed var(--accent)}
-  .stop{padding:0 0 22px}
-  .yr{height:auto;font-size:24px}
-  .dot{position:absolute;left:-30px;top:2px;margin:0}
-  .proj,.cols{grid-template-columns:1fr}
-  .xp li{grid-template-columns:1fr;gap:2px}
-  nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap;flex:none}
-}
-@media(prefers-reduced-motion:no-preference){
-  .stop{opacity:0;transform:translateY(8px);animation:in .6s ease forwards}
-  @keyframes in{to{opacity:1;transform:none}}
-}
+/* contacto */
+.contact{padding:var(--space-3xl) 0}
+.contact .box{background:var(--color-accent);color:var(--color-accent-ink);border-radius:var(--radius-md);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--space-xl);align-items:end}
+.contact h2{color:var(--color-accent-ink);font-size:clamp(34px,4.6vw,56px)}
+.contact p{margin-top:var(--space-md);max-width:46ch;opacity:.88;font-size:17px}
+.contact .actions{margin:0;justify-content:flex-end}
+.contact .btn{background:var(--color-accent-ink);border-color:var(--color-accent-ink);color:var(--color-accent)}
+.contact .btn.ghost{background:none;color:var(--color-accent-ink);border-color:color-mix(in oklch,var(--color-accent-ink) 45%,transparent)}
+.contact .btn.ghost:hover{border-color:var(--color-accent-ink)}
+@media (max-width:820px){.contact .box{grid-template-columns:minmax(0,1fr)}.contact .actions{justify-content:flex-start}}
+footer{padding:0 0 var(--space-xl);font-size:14px;color:var(--color-ink-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--space-md);flex-wrap:wrap;border-top:1px solid var(--color-rule);padding-top:var(--space-lg)}
+@media (max-width:480px){.btn{width:100%;justify-content:center}.contact .email{white-space:normal;overflow-wrap:anywhere;font-size:14px}}
 </style>
 </head>
 <body>
-<header><div class="bar">
-  <a class="brand" href="#top">Daniane Souza</a>
-  <nav aria-label="Secções">
-    <a href="#projetos"><span class="pt">Projetos</span><span class="en">Projects</span></a>
-    <a href="#experiencia"><span class="pt">Experiência</span><span class="en">Experience</span></a>
-    <a href="#competencias"><span class="pt">Competências</span><span class="en">Skills</span></a>
-    <a href="#contacto"><span class="pt">Contacto</span><span class="en">Contact</span></a>
-    <a href="hangar/">Hangar</a>
-  </nav>
-  <div class="lang" role="group" aria-label="Idioma / Language">
-    <button type="button" data-l="pt" aria-pressed="true">PT</button>
-    <button type="button" data-l="en" aria-pressed="false">EN</button>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#topo"><b aria-hidden="true">DS</b>Daniane Souza</a>
+    <nav aria-label="Secções">
+      <a href="#projetos"><span lang="pt">Projetos</span><span lang="en">Projects</span></a>
+      <a href="#competencias"><span lang="pt">Competências</span><span lang="en">Skills</span></a>
+      <a href="#percurso"><span lang="pt">Percurso</span><span lang="en">Background</span></a>
+      <a href="#contacto"><span lang="pt">Contacto</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Língua / Language">
+        <button type="button" data-set-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme" aria-label="Mudar tema claro/escuro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
   </div>
-</div></header>
+</header>
 
-<main id="top">
-<section class="band hero"><div class="wrap">
-  <p class="role"><span class="pt">Developer de Software Júnior · Porto</span><span class="en">Junior Software Developer · Porto</span></p>
-  <h1><span class="pt">Da qualidade aeronáutica para a qualidade de software.</span><span class="en">From aircraft quality to software quality.</span></h1>
-  <p class="lede" style="margin-top:22px">
-    <span class="pt">Sou a Daniane. Monto componentes de avião na Airbus Atlantic Portugal e estudo Desenvolvimento de Software no ISTEC Porto. Construo aplicações web com Laravel e React, apps mobile com Flutter e Supabase — sempre com o rigor de quem aprendeu que um defeito não pode chegar ao cliente.</span>
-    <span class="en">I'm Daniane. I build aircraft components at Airbus Atlantic Portugal and study Software Development at ISTEC Porto. I build web apps with Laravel and React and mobile apps with Flutter and Supabase — with the rigour of someone who learned that a defect must never reach the customer.</span>
-  </p>
-  <div class="cta">
-    <a class="btn main" href="#projetos"><span class="pt">Ver projetos</span><span class="en">See projects</span></a>
-    <!-- Quando o CV estiver pronto, coloca cv-daniane-souza.pdf na raiz do repositório e descomenta:
-    <a class="btn" href="cv-daniane-souza.pdf"><span class="pt">Descarregar CV</span><span class="en">Download CV</span></a> -->
-    <a class="btn" href="https://github.com/DanianeSouza">GitHub</a>
-    <a class="btn" href="https://www.linkedin.com/in/daniane-souza-951142231/">LinkedIn</a>
+<main id="topo">
+<section class="hero">
+  <div class="wrap">
+   <div class="hero-grid">
+   <div>
+    <p class="status"><i aria-hidden="true"></i>
+      <span lang="pt">Disponível para estágio curricular de 6 meses · Porto</span>
+      <span lang="en">Available for a 6-month curricular internship · Porto</span></p>
+    <h1>Daniane Souza</h1>
+    <p class="role">Junior Software Developer · Full Stack</p>
+    <p class="lede" lang="pt">Estudo <strong>Desenvolvimento de Software (CTeSP) no ISTEC Porto</strong> e desenvolvo aplicações web, de secretária e móveis com PHP/Laravel, C#/.NET, JavaScript e Flutter. Gosto de código organizado e testado, e lidero equipas nos projetos de grupo.</p>
+    <p class="lede" lang="en">I study <strong>Software Development (CTeSP) at ISTEC Porto</strong> and build web, desktop and mobile applications with PHP/Laravel, C#/.NET, JavaScript and Flutter. I care about clean, tested code, and I lead teams on group projects.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projetos"><span lang="pt">Ver projetos</span><span lang="en">See projects</span></a>
+      <a class="btn" href="assets/cv/CV_Daniane_Souza_PT.pdf" lang="pt" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descarregar CV</a>
+      <a class="btn" href="assets/cv/CV_Daniane_Souza_EN.pdf" lang="en" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CV</a>
+      <a class="btn" href="https://github.com/DanianeSouza">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/danianesouza">LinkedIn</a>
+    </div>
+   </div>
+   <figure class="proof">
+     <img src="assets/img/gamecat-inicio.png" width="800" height="500" alt="Página inicial do GameCat, catálogo de jogos feito em Laravel">
+     <figcaption><span lang="pt">GameCat · Laravel, 312 testes automáticos</span><span lang="en">GameCat · Laravel, 312 automated tests</span><a href="#gamecat"><span lang="pt">Ver projeto</span><span lang="en">See project</span></a></figcaption>
+   </figure>
+   </div>
+    <dl class="facts">
+      <div><dt lang="pt">Formação</dt><dt lang="en">Studying</dt><dd>CTeSP · ISTEC Porto</dd></div>
+      <div><dt lang="pt">Conclusão</dt><dt lang="en">Graduating</dt><dd lang="pt">Agosto de 2027</dd><dd lang="en">August 2027</dd></div>
+      <div><dt lang="pt">Línguas</dt><dt lang="en">Languages</dt><dd lang="pt">Português, espanhol C1, inglês A2</dd><dd lang="en">Portuguese, Spanish C1, English A2</dd></div>
+    </dl>
   </div>
-</div></section>
+</section>
 
-<section class="band route" aria-labelledby="rota"><div class="wrap">
-  <h2 id="rota"><span class="pt">O meu percurso</span><span class="en">My route</span></h2>
-  <ol class="stops" id="stops"></ol>
-  <div class="legend">
-    <span><i style="background:var(--br)"></i><span class="pt">Brasil — atendimento, vendas, administração</span><span class="en">Brazil — customer service, sales, admin</span></span>
-    <span><i style="background:var(--pt)"></i><span class="pt">Portugal — indústria e qualidade</span><span class="en">Portugal — industry and quality</span></span>
-    <span><i style="background:var(--accent)"></i><span class="pt">Software</span><span class="en">Software</span></span>
+<section id="projetos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span lang="pt">Projetos</span><span lang="en">Projects</span></h2>
+      <p lang="pt">Três projetos concluídos, com código público. Em cada um explico o que faz, o que decidi e o que aprendi a fazer bem.</p>
+      <p lang="en">Three finished projects with public code. For each one: what it does, the decisions I made and what I learned to do well.</p>
+    </div>
+
+    <!-- GameCat -->
+    <article class="project" id="gamecat">
+      <div class="shots" data-shots="gamecat">
+        <figure><img src="assets/img/gamecat-catalogo.png" width="800" height="500" alt="Catálogo do GameCat com pesquisa, filtros e capas dos jogos" loading="lazy"><figcaption><span lang="pt">Catálogo com pesquisa e filtros</span><span lang="en">Catalogue with search and filters</span></figcaption></figure>
+        <div class="pair">
+          <figure><img src="assets/img/gamecat-jogo.png" width="800" height="500" alt="Ficha de um jogo com capa, onde jogar e reviews" loading="lazy"><figcaption><span lang="pt">Ficha do jogo</span><span lang="en">Game page</span></figcaption></figure>
+          <figure><img src="assets/img/gamecat-login.png" width="800" height="500" alt="Página de entrar com passkey e login Google" loading="lazy"><figcaption><span lang="pt">Entrar com passkey ou Google</span><span lang="en">Sign in with passkey or Google</span></figcaption></figure>
+        </div>
+      </div>
+      <div>
+        <h3>GameCat</h3>
+        <p class="meta" lang="pt">2026 · Projeto individual · Testes e Qualidade de Software</p>
+        <p class="meta" lang="en">2026 · Solo project · Software Testing and Quality</p>
+        <p class="desc" lang="pt">Catálogo de jogos de mobile, PC e consolas, com estúdios, editoras, lojas e reviews da comunidade. Começou como um CRM só de jogos Xbox e continuei-o sozinha até ser um catálogo completo.</p>
+        <p class="desc" lang="en">A catalogue of mobile, PC and console games, with studios, publishers, stores and community reviews. It started as an Xbox-only CRM and I kept developing it on my own into a full catalogue.</p>
+        <ul lang="pt">
+          <li>Arquitetura em camadas (Controller → Service / Query), garantida por um teste automático.</li>
+          <li>Contas com 2FA, passkeys e login Google; papéis de utilizador, moderador e administrador.</li>
+          <li>312 testes automáticos (PHPUnit e Playwright) a correr no GitHub Actions.</li>
+          <li>API REST, pesquisa rápida com Ctrl+K e página pública de estatísticas.</li>
+        </ul>
+        <ul lang="en">
+          <li>Layered architecture (Controller → Service / Query), enforced by an automated test.</li>
+          <li>Accounts with 2FA, passkeys and Google sign-in; user, moderator and admin roles.</li>
+          <li>312 automated tests (PHPUnit and Playwright) running on GitHub Actions.</li>
+          <li>REST API, quick search with Ctrl+K and a public statistics page.</li>
+        </ul>
+        <ul class="stack" aria-label="Tecnologias"><li>Laravel 13</li><li>PHP 8.3</li><li>MySQL</li><li>Tailwind CSS</li><li>React</li><li>PHPUnit</li><li>Playwright</li></ul>
+        <p class="links">
+          <a href="https://github.com/DanianeSouza/GameCat"><span lang="pt">Código no GitHub</span><span lang="en">Code on GitHub</span></a>
+          <a href="https://youtu.be/EpEHxcE96Xs"><span lang="pt">Vídeo de demonstração</span><span lang="en">Demo video</span></a>
+        </p>
+      </div>
+    </article>
+
+    <!-- API de Encomendas -->
+    <div class="band"><article class="project flip" id="api">
+      <div class="shots">
+        <table class="checks">
+          <caption lang="pt">Verificações que o pipeline de segurança corre em cada pull request.</caption>
+          <caption lang="en">Checks the security pipeline runs on every pull request.</caption>
+          <thead><tr><th lang="pt">Regra</th><th lang="en">Rule</th><th lang="pt">Como é verificada</th><th lang="en">How it is checked</th></tr></thead>
+          <tbody>
+            <tr><td><span lang="pt">O login exige palavra-passe</span><span lang="en">Login requires a password</span></td><td><code>node --test</code></td></tr>
+            <tr><td><span lang="pt">Sem segredos no código nem no histórico</span><span lang="en">No secrets in code or history</span></td><td><code>gitleaks</code></td></tr>
+            <tr><td><span lang="pt">Sem SQL montado por concatenação</span><span lang="en">No SQL built by concatenation</span></td><td><code>semgrep</code></td></tr>
+            <tr><td><span lang="pt">O perfil não expõe hash nem NIF</span><span lang="en">Profile never exposes hash or tax ID</span></td><td><code>node --test</code></td></tr>
+            <tr><td><span lang="pt">Sem dados pessoais escritos no código</span><span lang="en">No personal data written in code</span></td><td><code>node --test</code></td></tr>
+            <tr><td><span lang="pt">Sem dependências com falhas graves</span><span lang="en">No high-severity dependencies</span></td><td><code>npm audit</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3><span lang="pt">API de Encomendas</span><span lang="en">Orders API</span></h3>
+        <p class="meta" lang="pt">2026 · Team leader, equipa de 5 · Cibersegurança</p>
+        <p class="meta" lang="en">2026 · Team leader, team of 5 · Cybersecurity</p>
+        <p class="desc" lang="pt">Recebemos uma API REST em Node.js herdada de outra equipa, com problemas de segurança. Organizei a equipa para os corrigir e para garantir que não voltavam.</p>
+        <p class="desc" lang="en">We took over a Node.js REST API from another team, with security problems. I organised the team to fix them and make sure they would not come back.</p>
+        <ul lang="pt">
+          <li>Autenticação com JWT; os segredos passaram para variáveis de ambiente e saíram do histórico.</li>
+          <li>Seis políticas de segurança escritas, cada uma com uma verificação automática.</li>
+          <li>Ramo main protegido: só aceita pull requests aprovados e com os testes a passar.</li>
+        </ul>
+        <ul lang="en">
+          <li>JWT authentication; secrets moved to environment variables and removed from history.</li>
+          <li>Six written security policies, each with an automated check.</li>
+          <li>Protected main branch: only approved pull requests with passing tests.</li>
+        </ul>
+        <ul class="stack" aria-label="Tecnologias"><li>Node.js</li><li>Express</li><li>JWT</li><li>GitHub Actions</li><li>Git</li></ul>
+        <p class="links"><a href="https://github.com/DanianeSouza/API-Encomendas-Grupo-Indian-Lab"><span lang="pt">Código no GitHub</span><span lang="en">Code on GitHub</span></a></p>
+      </div>
+    </article></div>
+
+    <!-- Clínica Veterinária -->
+    <article class="project" id="clinica">
+      <div class="shots">
+        <figure><img src="assets/img/animais.png" width="637" height="542" alt="Ecrã de gestão de animais com fotografia do animal" loading="lazy"><figcaption><span lang="pt">Gestão de animais, com fotografia</span><span lang="en">Animal records, with photo</span></figcaption></figure>
+        <div class="pair">
+          <figure><img src="assets/img/consultas.png" width="648" height="482" alt="Ecrã de registo de consultas" loading="lazy"><figcaption><span lang="pt">Consultas</span><span lang="en">Appointments</span></figcaption></figure>
+          <figure><img src="assets/img/estatisticas.png" width="506" height="373" alt="Ecrã de estatísticas da clínica" loading="lazy"><figcaption><span lang="pt">Estatísticas</span><span lang="en">Statistics</span></figcaption></figure>
+        </div>
+      </div>
+      <div>
+        <h3><span lang="pt">Clínica Veterinária</span><span lang="en">Vet Clinic</span></h3>
+        <p class="meta" lang="pt">2026 · Team leader, equipa de 4 · CTeSP</p>
+        <p class="meta" lang="en">2026 · Team leader, team of 4 · CTeSP</p>
+        <p class="desc" lang="pt">Aplicação de secretária para a receção de uma clínica: donos, animais com fotografia, consultas, observações clínicas e estatísticas de atividade.</p>
+        <p class="desc" lang="en">Desktop application for a clinic's front desk: owners, animals with photos, appointments, clinical notes and activity statistics.</p>
+        <ul lang="pt">
+          <li>Arquitetura de 3 camadas (interface, negócio e dados) com separação estrita.</li>
+          <li>Validação de NIF e contactos; fotografias guardadas na base de dados.</li>
+          <li>Distribuí as tarefas pela equipa e mantive o plano de entregas.</li>
+        </ul>
+        <ul lang="en">
+          <li>3-layer architecture (interface, business and data) with strict separation.</li>
+          <li>Tax ID and contact validation; photos stored in the database.</li>
+          <li>I split the work across the team and kept the delivery plan on track.</li>
+        </ul>
+        <ul class="stack" aria-label="Tecnologias"><li>C#</li><li>.NET 10</li><li>Windows Forms</li><li>SQL Server</li></ul>
+        <p class="links"><a href="https://github.com/DanianeSouza/clinica-veterinaria-csharp"><span lang="pt">Código no GitHub</span><span lang="en">Code on GitHub</span></a></p>
+      </div>
+    </article>
   </div>
-</div></section>
+</section>
 
-<section class="band" id="projetos"><div class="wrap">
-  <h2><span class="pt">Projetos</span><span class="en">Projects</span></h2>
-  <div id="projects"></div>
-</div></section>
-
-<section class="band story"><div class="wrap">
-  <blockquote><span class="pt">Numa linha de produção aeronáutica, cada passo é registado e verificado. É assim que escrevo código.</span><span class="en">On an aircraft production line, every step is logged and checked. That is how I write code.</span></blockquote>
-  <p><span class="pt">Antes do software trabalhei em atendimento ao público e telefónico, vendas, marketing, logística e administração. Por isso falo bem com clientes, percebo requisitos e organizo equipas — sou team leader em dois projetos de grupo do curso.</span><span class="en">Before software I worked in front-desk and phone customer service, sales, marketing, logistics and administration. So I talk to clients easily, understand requirements and organise teams — I'm team leader in two course group projects.</span></p>
-</div></section>
-
-<section class="band" id="competencias"><div class="wrap">
-  <h2><span class="pt">Competências</span><span class="en">Skills</span></h2>
-  <div class="cols">
-    <div><h3>Web &amp; mobile</h3><p>PHP · Laravel · C# · JavaScript · TypeScript · React · Node.js · Flutter · Dart · HTML · CSS</p></div>
-    <div><h3><span class="pt">Dados &amp; APIs</span><span class="en">Data &amp; APIs</span></h3><p>MySQL · SQL Server · Firebase · Supabase · Postman · Insomnia</p></div>
-    <div><h3><span class="pt">Qualidade &amp; processo</span><span class="en">Quality &amp; process</span></h3><p><span class="pt">Testes de software · testes BLoC · revisão de código · Git e GitHub Projects · Scrum · SRS · UML · Figma</span><span class="en">Software testing · BLoC tests · code review · Git and GitHub Projects · Scrum · SRS · UML · Figma</span></p></div>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span lang="pt">Em curso</span><span lang="en">In progress</span></h2>
+      <p lang="pt">Projetos de grupo deste ano letivo, em que sou team leader.</p>
+      <p lang="en">Group projects this academic year, where I am the team leader.</p>
+    </div>
+    <div class="now">
+      <article>
+        <span class="tag">Flutter · BLoC · Supabase</span>
+        <h3><span lang="pt">Gestão de Biblioteca</span><span lang="en">Library Management</span></h3>
+        <p lang="pt">App móvel para uma biblioteca municipal gerir coleção, leitores e empréstimos, com Clean Architecture. Organizo a equipa por papéis e as tarefas no GitHub Projects.</p>
+        <p lang="en">Mobile app for a municipal library to manage its collection, readers and loans, using Clean Architecture. I organise the team by roles and track tasks in GitHub Projects.</p>
+        <a href="https://github.com/DanianeSouza/Software_de_Gest-o_de_Biblioteca"><span lang="pt">Repositório</span><span lang="en">Repository</span></a>
+      </article>
+      <article>
+        <span class="tag">Laravel · Inertia · React · MySQL</span>
+        <h3><span lang="pt">Alojamento para Estudantes</span><span lang="en">Student Housing Platform</span></h3>
+        <p lang="pt">Plataforma que liga estudantes do ISTEC a quartos e casas perto do campus, desenvolvida em 4 sprints com Scrum.</p>
+        <p lang="en">Platform connecting ISTEC students with rooms and homes near campus, built over 4 Scrum sprints.</p>
+        <span class="meta" lang="pt">Repositório privado</span><span class="meta" lang="en">Private repository</span>
+      </article>
+    </div>
   </div>
-  <p class="muted" style="margin-top:28px"><span class="pt">Línguas: português (nativo), espanhol (B2, perto de C1), inglês (A2, em aprendizagem), francês (leitura de documentação técnica). Carta de condução A e B.</span><span class="en">Languages: Portuguese (native), Spanish (B2, close to C1), English (A2, improving), French (technical documentation reading). Driving licence A and B.</span></p>
-</div></section>
+</section>
 
-<section class="band" id="experiencia" style="padding-top:0"><div class="wrap">
-  <h2><span class="pt">Experiência e formação</span><span class="en">Experience and education</span></h2>
-  <ul class="xp" id="xp"></ul>
-</div></section>
-
-<section class="band route" id="contacto"><div class="wrap">
-  <h2><span class="pt">Vamos falar?</span><span class="en">Let's talk</span></h2>
-  <p class="lede"><span class="pt">Procuro estágio curricular de 6 meses em 2027 e a primeira oportunidade como developer júnior numa empresa de software no Porto (presencial ou híbrido).</span><span class="en">I'm looking for a 6-month curricular internship in 2027 and a first junior developer role at a software company in Porto (on-site or hybrid).</span></p>
-  <div class="contact" id="contactLinks">
-    <a class="btn main" href="https://www.linkedin.com/in/daniane-souza-951142231/">LinkedIn</a>
-    <a class="btn" href="https://github.com/DanianeSouza">GitHub</a>
+<section id="competencias" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span lang="pt">Competências</span><span lang="en">Skills</span></h2>
+      <p lang="pt">Só listo o que já usei em projetos e consigo explicar.</p>
+      <p lang="en">I only list what I have used in projects and can explain.</p>
+    </div>
+    <dl class="skills">
+      <div><dt><span lang="pt">Linguagens</span><span lang="en">Languages</span></dt><dd>PHP, C#, JavaScript, TypeScript, Dart, HTML, CSS</dd></div>
+      <div><dt>Frameworks</dt><dd>Laravel, .NET, Node.js, Express, React, Flutter</dd></div>
+      <div><dt><span lang="pt">Bases de dados</span><span lang="en">Databases</span></dt><dd>MySQL, SQL Server, PostgreSQL (Supabase), Firebase</dd></div>
+      <div><dt><span lang="pt">Arquitetura</span><span lang="en">Architecture</span></dt><dd lang="pt">APIs REST, autenticação JWT, arquitetura em camadas, Clean Architecture, BLoC/Cubit</dd><dd lang="en">REST APIs, JWT authentication, layered architecture, Clean Architecture, BLoC/Cubit</dd></div>
+      <div><dt><span lang="pt">Testes e ferramentas</span><span lang="en">Testing and tools</span></dt><dd>PHPUnit, Git, GitHub, Postman, Insomnia</dd></div>
+      <div><dt><span lang="pt">Métodos</span><span lang="en">Methods</span></dt><dd lang="pt">Scrum, UML, GanttProject, liderança de equipa</dd><dd lang="en">Scrum, UML, GanttProject, team leadership</dd></div>
+    </dl>
   </div>
-</div></section>
+</section>
+
+<section id="percurso" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span lang="pt">Percurso</span><span lang="en">Background</span></h2>
+      <p lang="pt">Antes do software trabalhei em produção aeronáutica, qualidade, logística e atendimento. Trago daí o rigor com normas e o hábito de documentar.</p>
+      <p lang="en">Before software I worked in aircraft production, quality, logistics and customer service. That is where my rigour with standards and habit of documenting come from.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3 class="group-title"><span lang="pt">Experiência</span><span lang="en">Experience</span></h3>
+        <ol class="timeline">
+          <li><time lang="pt">jun. 2024 – presente</time><time lang="en">Jun 2024 – present</time><div><b lang="pt">Operadora de Produção · Acabamento Aeronáutico</b><b lang="en">Production Operator · Aircraft Finishing</b> <span class="org">· Airbus Atlantic Portugal</span></div></li>
+          <li><time lang="pt">jun. – dez. 2023</time><time lang="en">Jun – Dec 2023</time><div><b lang="pt">Operadora de Qualidade</b><b lang="en">Quality Operator</b> <span class="org">· Sonae</span></div></li>
+          <li><time lang="pt">jul. 2022 – jun. 2023</time><time lang="en">Jul 2022 – Jun 2023</time><div><b lang="pt">Estafeta</b><b lang="en">Courier</b> <span class="org">· Glovo</span></div></li>
+          <li><time lang="pt">jan. – jul. 2022</time><time lang="en">Jan – Jul 2022</time><div><b lang="pt">Assistente Júnior de Logística e Administração</b><b lang="en">Junior Logistics and Administration Assistant</b> <span class="org">· Siderquímica, Brasil</span></div></li>
+          <li><time>2018 – 2021</time><div><b lang="pt">Assistente Administrativa e Comercial</b><b lang="en">Administrative and Sales Assistant</b> <span class="org">· ControlCert, Brasil</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="group-title"><span lang="pt">Formação</span><span lang="en">Education</span></h3>
+        <ol class="timeline">
+          <li><time lang="pt">2025 – 2027</time><time lang="en">2025 – 2027</time><div><b lang="pt">CTeSP em Desenvolvimento de Software</b><b lang="en">CTeSP in Software Development</b> <span class="org">· ISTEC Porto</span><p lang="pt">Inclui estágio curricular de 6 meses.</p><p lang="en">Includes a 6-month curricular internship.</p></div></li>
+          <li><time>2024</time><div><b lang="pt">Formação em Produção Aeronáutica</b><b lang="en">Aircraft Production Training</b> <span class="org">· CENFIM</span></div></li>
+          <li><time>2019 – 2021</time><div><b lang="pt">Ensino Secundário</b><b lang="en">Secondary Education</b> <span class="org">· Brasil</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer><div class="wrap">
-  <span>© 2026 Daniane Souza</span>
-  <a href="hangar/"><span class="pt">Ver a versão criativa: Hangar</span><span class="en">See the creative version: Hangar</span></a>
-</div></footer>
+<section class="contact" id="contacto">
+  <div class="wrap"><div class="box">
+    <div>
+      <h2><span lang="pt">Vamos conversar</span><span lang="en">Let's talk</span></h2>
+      <p lang="pt">Procuro um estágio curricular de 6 meses em 2027, numa equipa de desenvolvimento no Porto ou em regime híbrido.</p>
+      <p lang="en">I'm looking for a 6-month curricular internship in 2027, in a development team in Porto or hybrid.</p>
+    </div>
+    <div class="actions">
+      <a class="btn email" href="mailto:danianecrissouza99@gmail.com">danianecrissouza99@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/danianesouza">LinkedIn</a>
+    </div>
+  </div></div>
+</section>
+<footer><div class="wrap"><span>© 2026 Daniane Souza</span><span lang="pt">Feito à mão em HTML e CSS</span><span lang="en">Handmade in HTML and CSS</span></div></footer>
 
 <script>
-{
-  // ✎ Coloca aqui o teu email para aparecer o botão de contacto
-  const EMAIL = "";
-
-  const T = (pt, en) => `<span class="pt">${pt}</span><span class="en">${en}</span>`;
-
-  const stops = [
-    ["2018", T("Assistente administrativa e comercial","Admin and sales assistant"), "ControlCert · Brasil", "var(--br)"],
-    ["2021", T("Eventos de Natal com crianças","Christmas events for kids"), "Governo do Paraná", "var(--br)"],
-    ["2022", T("Logística e administração","Logistics and admin"), "Siderquímica · Brasil", "var(--br)"],
-    ["2022", T("Mudança para Portugal","Moved to Portugal"), T("Estafeta","Delivery driver"), "var(--pt)"],
-    ["2023", T("Operadora de qualidade","Quality operator"), "Sonae", "var(--pt)"],
-    ["2024", T("Produção aeronáutica","Aircraft production"), "CENFIM · Airbus Atlantic", "var(--pt)"],
-    ["2025", T("Começo em software","Start in software"), "CTeSP · ISTEC Porto", "var(--accent)"],
-    ["2027", T("Estágio + developer júnior","Internship + junior dev"), T("A tua empresa?","Your company?"), "var(--accent)", true]
-  ];
-  document.getElementById('stops').innerHTML = stops.map((s,i)=>`
-    <li class="stop${s[4]?' future':''}" style="--c:${s[3]};animation-delay:${i*90}ms">
-      <span class="yr">${s[0]}</span><span class="dot"></span><b>${s[1]}</b><span class="p">${s[2]}</span>
-    </li>`).join('');
-
-  const repo = "https://github.com/DanianeSouza/";
-  const projects = [
-    {t:T("Software de Gestão de Biblioteca","Library Management Software"), year:"2026–2027",
-     tags:["Flutter","BLoC","Supabase","Clean Architecture"], role:T("Team leader · equipa de 4","Team leader · team of 4"),
-     d:T("App para uma biblioteca municipal gerir coleção, leitores e empréstimos. Organizo a equipa por papéis (design, base de dados, segurança, revisão), crio as tarefas no GitHub Projects e mantenho a documentação tipo SRS e os diagramas UML no repositório.",
-         "App for a municipal library to manage its collection, members and loans. I organise the team by roles (design, database, security, review), create the tasks on GitHub Projects and keep the SRS-style documentation and UML diagrams in the repository."),
-     links:[["Repositório / Repo", repo+"Software_de_Gest-o_de_Biblioteca"]]},
-    {t:T("Plataforma de Alojamento Estudantes ISTEC","ISTEC Student Housing Platform"), year:"2026",
-     tags:["Laravel","Inertia","React","MySQL"], role:T("Team leader · equipa de 4","Team leader · team of 4"),
-     d:T("Liga estudantes a quartos e casas perto do campus. Trabalho em 4 sprints: requisitos, user stories, UML, arquitetura e modelo de dados (uma moradia pode ter vários anúncios). Sem dados financeiros no site, por decisão de privacidade.",
-         "Connects students with rooms and houses near campus. Built in 4 sprints: requirements, user stories, UML, architecture and data model (one property, many listings). No financial data on the site, by privacy decision."),
-     links:[]},
-    {t:"GameCat", year:"2026", tags:["Laravel","Blade","MySQL","React / Vite"], role:T("Individual","Solo"),
-     d:T("Começou como Xbox CRM na UC de Testes e Qualidade de Software: catálogo de estúdios e jogos com avaliações de utilizadores. Agora estou a transformá-lo num catálogo de jogos multiplataforma, com novo design feito a partir de protótipos no Figma.",
-         "Started as Xbox CRM for the Software Testing and Quality course: a catalogue of studios and games with user reviews. I'm now turning it into a multi-platform games catalogue, with a new design based on Figma prototypes."),
-     links:[]},
-    {t:T("Projetos de QA: Clínica, Novelo e Cartucho","QA projects: Clinic, Novelo and Cartucho"), year:"2026",
-     tags:["HTML","CSS","JavaScript","GitHub Pages"], role:T("Individual","Solo"),
-     d:T("Para a UC de Testes e Qualidade criei aplicações com defeitos colocados de propósito, para um colega encontrar e corrigir: um site de marcações de uma clínica veterinária, um bichinho virtual (Novelo) e uma arcada de jogos (Cartucho).",
-         "For the Testing and Quality course I built apps with intentionally planted defects for a classmate to find and fix: a vet clinic booking site, a virtual pet (Novelo) and a games arcade (Cartucho)."),
-     links:[["Novelo", repo+"Projeto_Novelo"],["Cartucho", repo+"Projeto_Cartucho"],[T("Clínica","Clinic"), repo+"Projeto_Clinica_Erros"]]},
-    {t:T("RPG de ação 2D","2D action RPG"), year:T("em curso","in progress"), tags:["Game design","Pixel art","JavaScript"], role:T("Projeto pessoal","Personal project"),
-     d:T("Jogo em pixel art com combate em tempo real, modo automático, classes de heróis, equipamento e progressão. Faço o documento de design, os sistemas e a implementação; testo-o com o meu irmão.",
-         "Pixel-art game with real-time combat, auto mode, hero classes, equipment and progression. I write the design document, the systems and the implementation; my brother is my play-tester."),
-     links:[]}
-  ];
-  document.getElementById('projects').innerHTML = projects.map(p=>`
-    <article class="proj">
-      <div class="meta"><h3 style="color:var(--ink)">${p.t}</h3>
-        <div style="margin-top:8px">${p.year} · ${p.role}</div>
-        <div>${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
-      <div><p>${p.d}</p>${p.links.length?`<div class="links">${p.links.map(l=>`<a href="${l[1]}">${l[0]} →</a>`).join('')}</div>`:''}</div>
-    </article>`).join('');
-
-  const xp = [
-    [T("jun. 2024 – atual","Jun 2024 – now"), T("Operadora de Produção","Production Operator"), "Airbus Atlantic Portugal",
-     T("Produção de componentes aeronáuticos segundo guias técnicos em francês e normas de qualidade exigentes, com registo e rastreabilidade de cada operação.","Aircraft component production following technical guides in French and strict quality standards, logging and tracing every operation.")],
-    [T("out. 2025 – ago. 2027","Oct 2025 – Aug 2027"), T("CTeSP em Desenvolvimento de Software","CTeSP in Software Development"), "ISTEC Porto",
-     T("Inclui estágio curricular de 6 meses. Computação Móvel, Testes e Qualidade de Software, Gestão de Projetos, Programação Web.","Includes a 6-month curricular internship. Mobile Computing, Software Testing and Quality, Project Management, Web Programming.")],
-    [T("fev. – jun. 2024","Feb – Jun 2024"), T("Formação em Produção Aeronáutica","Aircraft Production Training"), "CENFIM Trofa", ""],
-    [T("jun. – dez. 2023","Jun – Dec 2023"), T("Operadora de Qualidade","Quality Operator"), "Sonae",
-     T("Controlo e inspeção de qualidade, identificação e registo de não conformidades.","Quality control and inspection, finding and logging non-conformities.")],
-    ["2022", T("Estafeta","Delivery driver"), "Portugal", ""],
-    [T("jan. – jul. 2022","Jan – Jul 2022"), T("Júnior de Logística e Administração","Junior Logistics and Admin Assistant"), T("Siderquímica · Brasil","Siderquímica · Brazil"),
-     T("Logística, administração, apoio financeiro e à qualidade, atendimento ao público.","Logistics, administration, finance and quality support, customer service.")],
-    [T("nov. – dez. 2021","Nov – Dec 2021"), T("Animadora de evento","Event host"), T("Casa do Papai Noel · Governo do Paraná","Santa's House · Paraná Government"), ""],
-    [T("2018 – dez. 2021","2018 – Dec 2021"), T("Assistente Administrativa e Comercial","Admin and Sales Assistant"), T("ControlCert · Brasil","ControlCert · Brazil"),
-     T("Administração, atendimento ao público e telefónico, vendas e marketing.","Administration, front-desk and phone service, sales and marketing.")],
-    ["2021", T("Ensino Secundário completo","Secondary education completed"), T("Brasil","Brazil"), ""]
-  ];
-  document.getElementById('xp').innerHTML = xp.map(x=>`
-    <li><span class="when">${x[0]}</span><div><strong>${x[1]}</strong> · ${x[2]}${x[3]?`<p>${x[3]}</p>`:''}</div></li>`).join('');
-
-  if (EMAIL) {
-    const a = document.createElement('a');
-    a.className = 'btn'; a.href = 'mailto:' + EMAIL; a.textContent = EMAIL;
-    document.getElementById('contactLinks').prepend(a);
-  }
-
-  const setLang = l => {
-    document.documentElement.dataset.lang = l; document.documentElement.lang = l;
-    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.l===l));
-    try { localStorage.setItem('ds-lang', l); } catch(e) {}
-  };
-  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
-  try { const s = localStorage.getItem('ds-lang'); if (s) setLang(s); } catch(e) {}
-}
+(function(){
+  var root=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function lang(l){root.dataset.lang=l;root.lang=l;
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setLang===l)});set('lang',l)}
+  var l=get('lang')||((navigator.language||'pt').slice(0,2)==='pt'?'pt':'en');lang(l);
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.addEventListener('click',function(){lang(b.dataset.setLang)})});
+  var t=get('theme');if(t)root.dataset.theme=t;
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';set('theme',root.dataset.theme)});
+})();
 </script>
 </body>
 </html>
