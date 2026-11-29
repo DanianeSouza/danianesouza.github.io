@@ -67,6 +67,26 @@
     <div class="body"><p lang="pt">O projeto tem <strong>312 testes automáticos</strong>: testes PHPUnit para as regras e permissões, e testes Playwright no browser para os percursos principais. Correm todos no GitHub Actions a cada alteração.</p><p lang="en">The project has <strong>312 automated tests</strong>: PHPUnit tests for rules and permissions, and Playwright browser tests for the main flows. They all run on GitHub Actions on every change.</p><div class="shots" style="margin-top:var(--space-lg)"><div class="pair"><figure><img src="../assets/img/gamecat-jogo.png" width="800" height="500" alt="Ficha de um jogo no GameCat" loading="lazy"><figcaption><span lang="pt">Ficha do jogo</span><span lang="en">Game page</span></figcaption></figure><figure><img src="../assets/img/gamecat-login.png" width="800" height="500" alt="Entrar no GameCat com passkey ou Google" loading="lazy"><figcaption><span lang="pt">Entrar com passkey ou Google</span><span lang="en">Sign in with passkey or Google</span></figcaption></figure></div></div></div>
   </section>
   <section class="case">
+    <h2><span lang="pt">O código</span><span lang="en">The code</span></h2>
+    <div class="body"></div><div class="wide"><figure class="code"><figcaption><a href="https://github.com/DanianeSouza/GameCat/blob/main/tests/Feature/ArquiteturaTest.php"><code>tests/Feature/ArquiteturaTest.php</code></a><span class="lang">PHP</span></figcaption><pre><code><span class="k">public</span> <span class="k">function</span> <span class="f">test_so_queries_e_services_acedem_a_base_de_dados</span>(): <span class="k">void</span>
+{
+    <span class="c">// Leituras pertencem a app/Queries e escritas a app/Services.</span>
+    $raiz = <span class="f">str_replace</span>(<span class="s">&#x27;\\&#x27;</span>, <span class="s">&#x27;/&#x27;</span>, <span class="f">app_path</span>()) . <span class="s">&#x27;/&#x27;</span>;
+    $excecoes = [<span class="s">&#x27;Support/Auditoria.php&#x27;</span>];
+
+    $comDb = <span class="k">collect</span>(<span class="k">new</span> \<span class="f">RecursiveIteratorIterator</span>(<span class="k">new</span> \<span class="f">RecursiveDirectoryIterator</span>(<span class="f">app_path</span>())))
+        -&gt;<span class="f">filter</span>(<span class="k">fn</span> (\SplFileInfo $f) =&gt; $f-&gt;<span class="f">getExtension</span>() === <span class="s">&#x27;php&#x27;</span>)
+        -&gt;<span class="f">mapWithKeys</span>(<span class="k">fn</span> (\SplFileInfo $f) =&gt; [<span class="f">str_replace</span>($raiz, <span class="s">&#x27;&#x27;</span>, <span class="f">str_replace</span>(<span class="s">&#x27;\\&#x27;</span>, <span class="s">&#x27;/&#x27;</span>, $f-&gt;<span class="f">getPathname</span>())) =&gt; $f-&gt;<span class="f">getPathname</span>()])
+        -&gt;<span class="f">reject</span>(<span class="k">fn</span> (<span class="k">string</span> $caminho, <span class="k">string</span> $relativo) =&gt; <span class="f">str_starts_with</span>($relativo, <span class="s">&#x27;Queries/&#x27;</span>) || <span class="f">str_starts_with</span>($relativo, <span class="s">&#x27;Services/&#x27;</span>) || <span class="k">in_array</span>($relativo, $excecoes, <span class="k">true</span>))
+        <span class="c">// Só código: &quot;DB::&quot; num comentário não conta</span>
+        -&gt;<span class="f">filter</span>(<span class="k">fn</span> (<span class="k">string</span> $caminho) =&gt; <span class="f">preg_match</span>(<span class="s">&#x27;/^(?!\s*(\*|\/\/)).*\bDB::/m&#x27;</span>, <span class="f">file_get_contents</span>($caminho)))
+        -&gt;<span class="f">keys</span>()
+        -&gt;<span class="f">all</span>();
+
+    $this-&gt;<span class="f">assertSame</span>([], $comDb, <span class="s">&#x27;Usam DB:: fora de Queries/Services: &#x27;</span> . <span class="f">implode</span>(<span class="s">&#x27;, &#x27;</span>, $comDb));
+}</code></pre><p class="note"><span lang="pt">Este teste percorre a pasta app/ e falha se algum ficheiro fora de Queries/ ou Services/ usar a base de dados. A arquitetura deixa de ser só uma regra escrita: passa a ser verificada em cada alteração.</span><span lang="en">This test walks the app/ folder and fails if any file outside Queries/ or Services/ uses the database. The architecture stops being a written rule and is checked on every change.</span></p></figure></div>
+  </section>
+  <section class="case">
     <h2><span lang="pt">O que pratiquei</span><span lang="en">What I practised</span></h2>
     <div class="body"><ul lang="pt"><li>Organizar um projeto grande em camadas com regras que se verificam sozinhas.</li><li>Escrever testes como parte do trabalho, não no fim.</li><li>Pensar na segurança e na privacidade desde o primeiro formulário.</li></ul><ul lang="en"><li>Organising a large project in layers with rules that check themselves.</li><li>Writing tests as part of the work, not at the end.</li><li>Thinking about security and privacy from the first form.</li></ul></div>
   </section>

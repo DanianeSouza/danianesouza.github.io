@@ -60,6 +60,27 @@
     <div class="body"><ul lang="pt"><li><b>Segredos fora do código.</b> A aplicação não arranca sem a variável JWT_SECRET; os valores antigos saíram do histórico do Git e foram trocados.</li><li><b>Verificação automática, não confiança.</b> gitleaks procura segredos, semgrep procura SQL concatenado, npm audit verifica dependências e testes próprios confirmam o login e o perfil.</li><li><b>Main protegida sem exceções.</b> Só aceita pull requests aprovados e com os testes a passar, também para administradores.</li><li><b>Falhas visíveis.</b> Os jobs que ainda falham mostram problemas herdados por corrigir, em vez de os esconder.</li></ul><ul lang="en"><li><b>Secrets out of the code.</b> The app will not start without the JWT_SECRET variable; old values were removed from Git history and rotated.</li><li><b>Automated checks, not trust.</b> gitleaks looks for secrets, semgrep for concatenated SQL, npm audit checks dependencies and our own tests verify login and profile.</li><li><b>Protected main, no exceptions.</b> Only approved pull requests with passing tests, administrators included.</li><li><b>Visible failures.</b> Jobs that still fail show inherited problems yet to fix, instead of hiding them.</li></ul></div>
   </section>
   <section class="case">
+    <h2><span lang="pt">O código</span><span lang="en">The code</span></h2>
+    <div class="body"></div><div class="wide"><figure class="code"><figcaption><a href="https://github.com/DanianeSouza/API-Encomendas-Grupo-Indian-Lab/blob/main/seguranca/ps-05-dados-pessoais.js"><code>seguranca/ps-05-dados-pessoais.js</code></a><span class="lang">JavaScript</span></figcaption><pre><code><span class="c">// Gate da PS-05: não pode haver dados pessoais nem credenciais escritos em src/.</span>
+<span class="c">// Corre com: node --test seguranca/ps-05-dados-pessoais.js</span>
+
+<span class="c">// Hash de palavra-passe: um prefixo bcrypt ($2a$, $2b$ ou $2y$ e o custo),</span>
+<span class="c">// ou um campo passwordHash com um valor escrito no código.</span>
+<span class="k">const</span> HASH_BCRYPT = <span class="r">/\$2[aby]\$\d{2}\$[./A-Za-z0-9]{20,}|\bpasswordHash\s*:\s*[&quot;&#x27;][^&quot;&#x27;]+[&quot;&#x27;]/</span>;
+<span class="c">// Campo nif com um valor de 9 dígitos.</span>
+<span class="k">const</span> NIF = <span class="r">/\bnif\s*:\s*[&quot;&#x27;]?\d{9}\b/i</span>;
+
+<span class="k">test</span>(<span class="s">&quot;PS-05: não há hashes de palavra-passe escritos em src/&quot;</span>, () =&gt; {
+  <span class="k">const</span> achados = <span class="f">ondeAparece</span>(HASH_BCRYPT);
+  assert.<span class="f">deepStrictEqual</span>(achados, [], <span class="s">&quot;hash de palavra-passe encontrado em: &quot;</span> + achados.<span class="f">join</span>(<span class="s">&quot;, &quot;</span>));
+});
+
+<span class="k">test</span>(<span class="s">&quot;PS-05: não há NIF escritos em src/&quot;</span>, () =&gt; {
+  <span class="k">const</span> achados = <span class="f">ondeAparece</span>(NIF);
+  assert.<span class="f">deepStrictEqual</span>(achados, [], <span class="s">&quot;NIF encontrado em: &quot;</span> + achados.<span class="f">join</span>(<span class="s">&quot;, &quot;</span>));
+});</code></pre><p class="note"><span lang="pt">Fui a dona das políticas PS-05 e PS-06. Nenhuma ferramenta pronta detetava NIF nem hashes de password no código (o gitleaks não os apanha), por isso criei este job de raiz. Ele mostra só o ficheiro e a linha onde encontra o problema, nunca o valor.</span><span lang="en">I owned policies PS-05 and PS-06. No ready-made tool detected tax IDs or password hashes in the code (gitleaks misses them), so I wrote this job from scratch. It reports only the file and line, never the value.</span></p></figure></div>
+  </section>
+  <section class="case">
     <h2><span lang="pt">O que pratiquei</span><span lang="en">What I practised</span></h2>
     <div class="body"><ul lang="pt"><li>Pensar como um atacante antes de escrever a correção.</li><li>Transformar regras de segurança em verificações automáticas.</li><li>Liderar uma equipa de 5: dividir o trabalho e acompanhar cada política até ao fim.</li></ul><ul lang="en"><li>Thinking like an attacker before writing the fix.</li><li>Turning security rules into automated checks.</li><li>Leading a team of 5: splitting the work and following each policy through.</li></ul></div>
   </section>

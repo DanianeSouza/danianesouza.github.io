@@ -64,6 +64,32 @@
     <div class="body"><p lang="pt">Como team leader, distribuí as tarefas pela equipa, mantive o plano de entregas e garanti que as três camadas ficavam separadas como combinado.</p><p lang="en">As team leader, I split the tasks across the team, kept the delivery plan on track and made sure the three layers stayed separate as agreed.</p></div>
   </section>
   <section class="case">
+    <h2><span lang="pt">O código</span><span lang="en">The code</span></h2>
+    <div class="body"></div><div class="wide"><figure class="code"><figcaption><a href="https://github.com/DanianeSouza/clinica-veterinaria-csharp/blob/main/DataLayer/Dono.cs"><code>DataLayer/Dono.cs</code></a><span class="lang">C#</span></figcaption><pre><code><span class="c">/// &lt;summary&gt;</span>
+<span class="c">/// Insere um novo dono na base de dados.</span>
+<span class="c">/// &lt;/summary&gt;</span>
+<span class="k">public</span> <span class="k">static</span> <span class="k">bool</span> <span class="f">Inserir</span>(<span class="k">string</span> nif, <span class="k">string</span> nome, <span class="k">string</span> contacto)
+{
+    <span class="k">using</span> (SqlConnection conn = <span class="k">new</span> <span class="f">SqlConnection</span>(connectionString))
+    {
+        conn.<span class="f">Open</span>();
+
+        <span class="k">string</span> query = <span class="s">&quot;INSERT INTO Donos (NIF, Nome, Contacto) VALUES (@NIF, @Nome, @Contacto)&quot;</span>;
+
+        <span class="k">using</span> (SqlCommand cmd = <span class="k">new</span> <span class="f">SqlCommand</span>(query, conn))
+        {
+            cmd.Parameters.<span class="f">AddWithValue</span>(<span class="s">&quot;@NIF&quot;</span>, nif);
+            cmd.Parameters.<span class="f">AddWithValue</span>(<span class="s">&quot;@Nome&quot;</span>, nome);
+            cmd.Parameters.<span class="f">AddWithValue</span>(<span class="s">&quot;@Contacto&quot;</span>, contacto);
+
+            cmd.<span class="f">ExecuteNonQuery</span>();
+        }
+    }
+
+    <span class="k">return</span> <span class="k">true</span>;
+}</code></pre><p class="note"><span lang="pt">Todas as escritas da DataLayer seguem este padrão: SQL com parâmetros (@NIF, @Nome…) em vez de texto concatenado, o que impede injeção de SQL. A ligação vem sempre de Ligacao.cs e é fechada pelo using.</span><span lang="en">Every write in the DataLayer follows this pattern: parameterised SQL (@NIF, @Nome…) instead of concatenated text, which prevents SQL injection. The connection always comes from Ligacao.cs and is closed by the using block.</span></p></figure></div>
+  </section>
+  <section class="case">
     <h2><span lang="pt">O que pratiquei</span><span lang="en">What I practised</span></h2>
     <div class="body"><ul lang="pt"><li>Separar a interface, as regras e o acesso a dados.</li><li>Desenhar a base de dados para proteger a integridade dos dados.</li><li>Coordenar o trabalho de uma equipa com prazos.</li></ul><ul lang="en"><li>Separating interface, rules and data access.</li><li>Designing the database to protect data integrity.</li><li>Coordinating a team's work against deadlines.</li></ul></div>
   </section>
