@@ -67,7 +67,7 @@ MODELO = '''<!DOCTYPE html>
     <nav aria-label="Secções">
       <a href="../index.html#projetos">{nav_proj}</a>
       <a href="../index.html#sobre">{nav_sobre}</a>
-      <a href="../index.html#competencias">{nav_comp}</a>
+      <a href="../index.html#como-trabalho">{nav_comp}</a>
       <a href="../index.html#contacto">{nav_cont}</a>
     </nav>
     <div class="tools">
@@ -202,8 +202,8 @@ public function test_so_queries_e_services_acedem_a_base_de_dados(): void
     $this->assertSame([], $comDb, 'Usam DB:: fora de Queries/Services: ' . implode(', ', $comDb));
 }
 """, 'php', 'tests/Feature/ArquiteturaTest.php', 'https://github.com/DanianeSouza/GameCat/blob/main/tests/Feature/ArquiteturaTest.php',
-    'Este teste percorre a pasta app/ e falha se algum ficheiro fora de Queries/ ou Services/ usar a base de dados. A arquitetura deixa de ser só uma regra escrita: passa a ser verificada em cada alteração.',
-    'This test walks the app/ folder and fails if any file outside Queries/ or Services/ uses the database. The architecture stops being a written rule and is checked on every change.')
+    'Este teste percorre a pasta app/ e falha se algum ficheiro fora de Queries/ ou Services/ usar a base de dados. Assim, a separação das camadas é verificada em cada alteração.',
+    'This test walks the app/ folder and fails if any file outside Queries/ or Services/ uses the database. So the layer separation is checked on every change.')
 
 COD_API = bloco(r"""
 // Gate da PS-05: não pode haver dados pessoais nem credenciais escritos em src/.
@@ -306,9 +306,9 @@ PROJ['gamecat'] = dict(
               + f'<div class="shots" style="margin-top:var(--space-lg)"><div class="pair"><figure><img src="../assets/img/gamecat-jogo.png" width="800" height="500" alt="Ficha de um jogo no GameCat" loading="lazy"><figcaption>{b("Ficha do jogo", "Game page")}</figcaption></figure><figure><img src="../assets/img/gamecat-login.png" width="800" height="500" alt="Entrar no GameCat com passkey ou Google" loading="lazy"><figcaption>{b("Entrar com passkey ou Google", "Sign in with passkey or Google")}</figcaption></figure></div></div>'),
         secao('O código', 'The code', COD_GAMECAT),
         secao('O que pratiquei', 'What I practised',
-              ul([('Organizar um projeto grande em camadas com regras que se verificam sozinhas.', 'Organising a large project in layers with rules that check themselves.'),
-                  ('Escrever testes como parte do trabalho, não no fim.', 'Writing tests as part of the work, not at the end.'),
-                  ('Pensar na segurança e na privacidade desde o primeiro formulário.', 'Thinking about security and privacy from the first form.')])),
+              ul([('Organizar um projeto grande em camadas, com um teste que verifica a separação.', 'Organising a large project in layers, with a test that checks the separation.'),
+                  ('Escrever os testes ao mesmo tempo que o código.', 'Writing tests alongside the code.'),
+                  ('Proteger contas com 2FA, passkeys e limites de pedidos.', 'Protecting accounts with 2FA, passkeys and rate limits.')])),
     ],
 )
 
@@ -316,8 +316,8 @@ PROJ['api-encomendas'] = dict(
     titulo='API de Encomendas', og='og.png',
     descricao='API de Encomendas: API REST em Node.js herdada, corrigida e protegida com seis políticas de segurança verificadas automaticamente.',
     h1=b('API de Encomendas', 'Orders API'),
-    lede=p('Uma API REST em Node.js que a nossa equipa herdou de outro grupo, com várias falhas de segurança. Como team leader, organizei a equipa para encontrar os riscos, corrigi-los e garantir que não voltavam.',
-           'A Node.js REST API our team inherited from another group, with several security flaws. As team leader, I organised the team to find the risks, fix them and make sure they would not come back.').replace('<p ', '<p class="lede" '),
+    lede=p('Uma API REST em Node.js que a nossa equipa herdou de outro grupo, com várias falhas de segurança. Como team leader, dividi o trabalho pela equipa para encontrar os riscos e corrigi-los, e cada um ficou com uma verificação automática.',
+           'A Node.js REST API our team inherited from another group, with several security flaws. As team leader, I split the work across the team to find and fix the risks, and each one got an automated check.').replace('<p ', '<p class="lede" '),
     factos=factos([('Ano', 'Year', '2026', '2026'), ('Papel', 'Role', 'Team leader', 'Team leader'),
                    ('Equipa', 'Team', '5 pessoas', '5 people'), ('Stack', 'Stack', 'Node.js · Express', 'Node.js · Express')]),
     botoes=f'<a class="btn primary" href="https://github.com/DanianeSouza/API-Encomendas-Grupo-Indian-Lab">{GITHUB_ICON}{b("Ver o código", "See the code")}</a>',
@@ -334,22 +334,22 @@ PROJ['api-encomendas'] = dict(
         secao('Como foi feito', 'How we worked',
               p('O ponto de partida foi um <strong>modelo de ameaças</strong>: cada pessoa escreveu casos de abuso no formato "como atacante, quero X para conseguir Y". Eu escrevi os casos sobre forjar tokens JWT, injeção de SQL nas encomendas e nos utilizadores, dados pessoais no código e a dependência vulnerável.',
                 'We started with a <strong>threat model</strong>: everyone wrote abuse cases in the format "as an attacker, I want X to achieve Y". I wrote the cases on forging JWT tokens, SQL injection in orders and users, personal data in the code and the vulnerable dependency.')
-              + p('Escolhemos seis ameaças e escrevemos uma política para cada uma (PS-01 a PS-06). A regra foi simples: cada política tem de ser verificável por um comando.',
-                  'We picked six threats and wrote a policy for each (PS-01 to PS-06). The rule was simple: every policy must be checkable by one command.')
+              + p('Escolhemos seis ameaças e escrevemos uma política para cada uma (PS-01 a PS-06). Cada política tem de poder ser verificada por um comando.',
+                  'We picked six threats and wrote a policy for each (PS-01 to PS-06). Every policy must be checkable by one command.')
               + figura(diag_api(), 'Uma alteração só chega à main depois de passar os seis jobs de segurança e a revisão de um dono do código.',
                        'A change only reaches main after passing the six security jobs and a review by a code owner.')),
         secao('Decisões técnicas', 'Technical decisions',
               ul([('<b>Segredos fora do código.</b> A aplicação não arranca sem a variável JWT_SECRET; os valores antigos saíram do histórico do Git e foram trocados.',
                    '<b>Secrets out of the code.</b> The app will not start without the JWT_SECRET variable; old values were removed from Git history and rotated.'),
-                  ('<b>Verificação automática, não confiança.</b> gitleaks procura segredos, semgrep procura SQL concatenado, npm audit verifica dependências e testes próprios confirmam o início de sessão e o perfil.',
-                   '<b>Automated checks, not trust.</b> gitleaks looks for secrets, semgrep for concatenated SQL, npm audit checks dependencies and our own tests verify login and profile.'),
-                  ('<b>Main protegida sem exceções.</b> Só aceita pull requests aprovados e com os testes a passar, também para administradores.',
-                   '<b>Protected main, no exceptions.</b> Only approved pull requests with passing tests, administrators included.'),
+                  ('<b>Verificações automáticas.</b> gitleaks procura segredos, semgrep procura SQL concatenado, npm audit verifica dependências e testes próprios confirmam o início de sessão e o perfil.',
+                   '<b>Automated checks.</b> gitleaks looks for secrets, semgrep for concatenated SQL, npm audit checks dependencies and our own tests verify login and profile.'),
+                  ('<b>Main protegida.</b> Só aceita pull requests aprovados e com os testes a passar, também para administradores.',
+                   '<b>Protected main.</b> Only approved pull requests with passing tests, administrators included.'),
                   ('<b>Falhas visíveis.</b> Os jobs que ainda falham mostram problemas herdados por corrigir, em vez de os esconder.',
                    '<b>Visible failures.</b> Jobs that still fail show inherited problems yet to fix, instead of hiding them.')])),
         secao('O código', 'The code', COD_API),
         secao('O que pratiquei', 'What I practised',
-              ul([('Pensar como um atacante antes de escrever a correção.', 'Thinking like an attacker before writing the fix.'),
+              ul([('Escrever casos de abuso antes de corrigir.', 'Writing abuse cases before fixing.'),
                   ('Transformar regras de segurança em verificações automáticas.', 'Turning security rules into automated checks.'),
                   ('Liderar uma equipa de 5: dividir o trabalho e acompanhar cada política até ao fim.', 'Leading a team of 5: splitting the work and following each policy through.')])),
     ],
@@ -405,7 +405,7 @@ for slug, d in PROJ.items():
         factos=d['factos'], botoes=d['botoes'], capa=d['capa'], secoes=''.join(d['secoes']), outros=outros,
         seta=SETA, voltar=b('Todos os projetos', 'All projects'),
         nav_proj=b('Projetos', 'Projects'), nav_sobre=b('Sobre mim', 'About'),
-        nav_comp=b('Competências', 'Skills'), nav_cont=b('Contacto', 'Contact'),
-        rodape=b('Feito à mão em HTML e CSS', 'Handmade in HTML and CSS'))
+        nav_comp=b('Como trabalho', 'How I work'), nav_cont=b('Contacto', 'Contact'),
+        rodape=b('Feito em HTML, CSS e JavaScript', 'Built with HTML, CSS and JavaScript'))
     (OUT / f'{slug}.html').write_text(html, encoding='utf-8')
     print('ok', slug)

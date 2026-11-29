@@ -22,7 +22,7 @@
     <nav aria-label="Secções">
       <a href="../index.html#projetos"><span lang="pt">Projetos</span><span lang="en">Projects</span></a>
       <a href="../index.html#sobre"><span lang="pt">Sobre mim</span><span lang="en">About</span></a>
-      <a href="../index.html#competencias"><span lang="pt">Competências</span><span lang="en">Skills</span></a>
+      <a href="../index.html#como-trabalho"><span lang="pt">Como trabalho</span><span lang="en">How I work</span></a>
       <a href="../index.html#contacto"><span lang="pt">Contacto</span><span lang="en">Contact</span></a>
     </nav>
     <div class="tools">
@@ -84,16 +84,16 @@
         -&gt;<span class="f">all</span>();
 
     $this-&gt;<span class="f">assertSame</span>([], $comDb, <span class="s">&#x27;Usam DB:: fora de Queries/Services: &#x27;</span> . <span class="f">implode</span>(<span class="s">&#x27;, &#x27;</span>, $comDb));
-}</code></pre><p class="note"><span lang="pt">Este teste percorre a pasta app/ e falha se algum ficheiro fora de Queries/ ou Services/ usar a base de dados. A arquitetura deixa de ser só uma regra escrita: passa a ser verificada em cada alteração.</span><span lang="en">This test walks the app/ folder and fails if any file outside Queries/ or Services/ uses the database. The architecture stops being a written rule and is checked on every change.</span></p></figure></div>
+}</code></pre><p class="note"><span lang="pt">Este teste percorre a pasta app/ e falha se algum ficheiro fora de Queries/ ou Services/ usar a base de dados. Assim, a separação das camadas é verificada em cada alteração.</span><span lang="en">This test walks the app/ folder and fails if any file outside Queries/ or Services/ uses the database. So the layer separation is checked on every change.</span></p></figure></div>
   </section>
   <section class="case">
     <h2><span lang="pt">O que pratiquei</span><span lang="en">What I practised</span></h2>
-    <div class="body"><ul lang="pt"><li>Organizar um projeto grande em camadas com regras que se verificam sozinhas.</li><li>Escrever testes como parte do trabalho, não no fim.</li><li>Pensar na segurança e na privacidade desde o primeiro formulário.</li></ul><ul lang="en"><li>Organising a large project in layers with rules that check themselves.</li><li>Writing tests as part of the work, not at the end.</li><li>Thinking about security and privacy from the first form.</li></ul></div>
+    <div class="body"><ul lang="pt"><li>Organizar um projeto grande em camadas, com um teste que verifica a separação.</li><li>Escrever os testes ao mesmo tempo que o código.</li><li>Proteger contas com 2FA, passkeys e limites de pedidos.</li></ul><ul lang="en"><li>Organising a large project in layers, with a test that checks the separation.</li><li>Writing tests alongside the code.</li><li>Protecting accounts with 2FA, passkeys and rate limits.</li></ul></div>
   </section>
   <nav class="next" aria-label="Outros projetos"><a href="api-encomendas.html"><small><span lang="pt">Outro projeto</span><span lang="en">Another project</span></small><b><span lang="pt">API de Encomendas</span><span lang="en">Orders API</span></b></a><a href="clinica-veterinaria.html"><small><span lang="pt">Outro projeto</span><span lang="en">Another project</span></small><b><span lang="pt">Clínica Veterinária</span><span lang="en">Vet Clinic</span></b></a></nav>
  </div>
 </main>
-<footer><div class="wrap"><span>© 2026 Daniane Souza</span><span lang="pt">Feito à mão em HTML e CSS</span><span lang="en">Handmade in HTML and CSS</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Daniane Souza</span><span lang="pt">Feito em HTML, CSS e JavaScript</span><span lang="en">Built with HTML, CSS and JavaScript</span></div></footer>
 <script src="../assets/js/site.js"></script>
 </body>
 </html>
