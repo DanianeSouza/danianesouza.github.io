@@ -57,7 +57,7 @@ MODELO = '''<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8524f'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EDS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body>
@@ -154,7 +154,7 @@ def diag_api():
     s = '<svg viewBox="0 0 920 210" role="img" aria-labelledby="da-t"><title id="da-t">Caminho de uma alteração até à main na API de Encomendas</title>' + DEFS
     s += caixa(0, 70, 140, 64, 'Pull request', 'ramo de trabalho')
     s += linha(140, 102, 168, 102)
-    jobs = ['PS-01 login', 'PS-02 segredos', 'PS-03 SQL', 'PS-04 perfil', 'PS-05 dados', 'PS-06 deps']
+    jobs = ['PS-01 sessão', 'PS-02 segredos', 'PS-03 SQL', 'PS-04 perfil', 'PS-05 dados', 'PS-06 deps']
     for i, j in enumerate(jobs):
         col, row = i % 3, i // 3
         s += caixa(170 + col * 150, 30 + row * 84, 138, 60, j, 'job no CI', 'n hi')
@@ -225,7 +225,7 @@ test("PS-05: não há NIF escritos em src/", () => {
   assert.deepStrictEqual(achados, [], "NIF encontrado em: " + achados.join(", "));
 });
 """, 'js', 'seguranca/ps-05-dados-pessoais.js', 'https://github.com/DanianeSouza/API-Encomendas-Grupo-Indian-Lab/blob/main/seguranca/ps-05-dados-pessoais.js',
-    'Fui a dona das políticas PS-05 e PS-06. Nenhuma ferramenta pronta detetava NIF nem hashes de password no código (o gitleaks não os apanha), por isso criei este job de raiz. Ele mostra só o ficheiro e a linha onde encontra o problema, nunca o valor.',
+    'Fui a dona das políticas PS-05 e PS-06. Nenhuma ferramenta pronta detetava NIF nem hashes de palavras-passe no código (o gitleaks não os apanha), por isso criei este job de raiz. Ele mostra só o ficheiro e a linha onde encontra o problema, nunca o valor.',
     'I owned policies PS-05 and PS-06. No ready-made tool detected tax IDs or password hashes in the code (gitleaks misses them), so I wrote this job from scratch. It reports only the file and line, never the value.')
 
 COD_CLINICA = bloco(r"""
@@ -263,7 +263,7 @@ PROJ['gamecat'] = dict(
     titulo='GameCat', og='gamecat-inicio.png',
     descricao='GameCat: catálogo de jogos em Laravel 13, com arquitetura em camadas, 2FA, passkeys e 312 testes automáticos.',
     h1='GameCat',
-    lede=p('Catálogo de jogos de mobile, PC e consolas, com estúdios, editoras, lojas e reviews da comunidade. Começou como trabalho da UC de Testes e Qualidade de Software e continuei-o sozinha até ser um produto completo.',
+    lede=p('Catálogo de jogos para telemóvel, PC e consolas, com estúdios, editoras, lojas e avaliações da comunidade. Começou como trabalho da UC de Testes e Qualidade de Software e continuei-o sozinha até ser um produto completo.',
            'A catalogue of mobile, PC and console games, with studios, publishers, stores and community reviews. It began as coursework for Software Testing and Quality and I kept building it on my own into a complete product.').replace('<p ', '<p class="lede" '),
     factos=factos([('Ano', 'Year', '2026', '2026'), ('Papel', 'Role', 'Individual', 'Solo'),
                    ('Contexto', 'Context', 'Testes e Qualidade', 'Testing and Quality'), ('Stack', 'Stack', 'Laravel 13 · MySQL', 'Laravel 13 · MySQL')]),
@@ -274,16 +274,16 @@ PROJ['gamecat'] = dict(
       <figcaption>{b("O vídeo abre aqui, a partir do YouTube.", "The video plays here, from YouTube.")}</figcaption></figure>''',
     secoes=[
         secao('O problema', 'The problem',
-              p('A UC pedia uma aplicação Laravel com foco em qualidade, e a primeira versão era um CRM só de jogos Xbox. Depois da entrega quis transformá-la num catálogo útil a sério: todas as plataformas, uma comunidade a escrever reviews e contas seguras, com testes que provassem que tudo funciona.',
+              p('A UC pedia uma aplicação Laravel com foco em qualidade, e a primeira versão era um CRM só de jogos Xbox. Depois da entrega quis transformá-la num catálogo útil a sério: todas as plataformas, uma comunidade a escrever avaliações e contas seguras, com testes que provassem que tudo funciona.',
                 'The course asked for a Laravel app focused on quality, and the first version was an Xbox-only CRM. After handing it in I wanted to turn it into a genuinely useful catalogue: every platform, a community writing reviews and secure accounts, with tests proving it all works.')),
         secao('O que construí', 'What I built',
               ul([('<b>Catálogo real</b> importado da API RAWG, com capas guardadas no próprio servidor, filtros, comparador e pesquisa rápida com Ctrl+K.',
                    '<b>A real catalogue</b> imported from the RAWG API, with covers stored on its own server, filters, a comparison tool and quick search with Ctrl+K.'),
-                  ('<b>Comunidade:</b> reviews de 1 a 5 estrelas, respostas, favoritos, seguir estúdios e utilizadores, denúncias.',
+                  ('<b>Comunidade:</b> avaliações de 1 a 5 estrelas, respostas, favoritos, seguir estúdios e utilizadores, denúncias.',
                    '<b>Community:</b> 1–5 star reviews, replies, favourites, following studios and users, reports.'),
                   ('<b>Papéis:</b> visitante, utilizador, moderador e administrador, cada um com permissões próprias.',
                    '<b>Roles:</b> visitor, user, moderator and administrator, each with its own permissions.'),
-                  ('<b>Contas:</b> registo com verificação de email, 2FA, passkeys e login Google.',
+                  ('<b>Contas:</b> registo com verificação de email, 2FA, passkeys e início de sessão com Google.',
                    '<b>Accounts:</b> sign-up with email verification, 2FA, passkeys and Google sign-in.'),
                   ('<b>API REST</b> com tokens que expiram e limite de 60 pedidos por minuto.',
                    '<b>REST API</b> with expiring tokens and a 60 requests per minute limit.')])
@@ -296,12 +296,12 @@ PROJ['gamecat'] = dict(
                    '<b>Gates instead of Policies.</b> I use the query builder instead of Eloquent models, and Gates accept the plain objects it returns.'),
                   ('<b>Imagens no próprio servidor.</b> As visitas não dependem da RAWG estar disponível.',
                    '<b>Images on our own server.</b> Visits do not depend on RAWG being available.'),
-                  ('<b>O administrador não mexe em passwords alheias.</b> Cada pessoa trata dos seus dados; um admin que soubesse a password de alguém podia entrar na conta.',
+                  ('<b>O administrador não mexe em palavras-passe alheias.</b> Cada pessoa trata dos seus dados; um administrador que soubesse a palavra-passe de alguém podia entrar na conta.',
                    '<b>Admins never touch other people\'s passwords.</b> Everyone manages their own data; an admin who knew someone\'s password could log into their account.'),
-                  ('<b>Limites de pedidos:</b> 5 tentativas de login por minuto e 60 pedidos à API.',
+                  ('<b>Limites de pedidos:</b> 5 tentativas de início de sessão por minuto e 60 pedidos à API.',
                    '<b>Rate limits:</b> 5 login attempts per minute and 60 API requests.')])),
         secao('Qualidade', 'Quality',
-              p('O projeto tem <strong>312 testes automáticos</strong>: testes PHPUnit para as regras e permissões, e testes Playwright no browser para os percursos principais. Correm todos no GitHub Actions a cada alteração.',
+              p('O projeto tem <strong>312 testes automáticos</strong>: testes PHPUnit para as regras e permissões, e testes Playwright no navegador para os percursos principais. Correm todos no GitHub Actions a cada alteração.',
                 'The project has <strong>312 automated tests</strong>: PHPUnit tests for rules and permissions, and Playwright browser tests for the main flows. They all run on GitHub Actions on every change.')
               + f'<div class="shots" style="margin-top:var(--space-lg)"><div class="pair"><figure><img src="../assets/img/gamecat-jogo.png" width="800" height="500" alt="Ficha de um jogo no GameCat" loading="lazy"><figcaption>{b("Ficha do jogo", "Game page")}</figcaption></figure><figure><img src="../assets/img/gamecat-login.png" width="800" height="500" alt="Entrar no GameCat com passkey ou Google" loading="lazy"><figcaption>{b("Entrar com passkey ou Google", "Sign in with passkey or Google")}</figcaption></figure></div></div>'),
         secao('O código', 'The code', COD_GAMECAT),
@@ -324,15 +324,15 @@ PROJ['api-encomendas'] = dict(
     capa='',
     secoes=[
         secao('O problema', 'The problem',
-              p('A API funcionava, mas não era segura. Encontrámos, entre outros:', 'The API worked, but it was not secure. Among other things, we found:')
+              p('A API funcionava, mas não era segura. Entre outros problemas, havia:', 'The API worked, but it was not secure. Among other things, we found:')
               + ul([('o segredo dos tokens JWT escrito no código, o que permitia forjar tokens;', 'the JWT secret written in the code, which allowed forged tokens;'),
                     ('SQL montado por concatenação, aberto a injeção de SQL;', 'SQL built by string concatenation, open to SQL injection;'),
-                    ('o perfil a devolver o hash da password e o NIF;', 'the profile returning the password hash and tax ID;'),
+                    ('o perfil a devolver o hash da palavra-passe e o NIF;', 'the profile returning the password hash and tax ID;'),
                     ('utilizadores com dados pessoais escritos no código;', 'users with personal data written in the code;'),
                     ('uma dependência desatualizada (lodash 4.17.11) com falhas conhecidas;', 'an outdated dependency (lodash 4.17.11) with known flaws;'),
                     ('o ramo main a aceitar alterações diretas, sem revisão.', 'the main branch accepting direct changes, without review.')])),
-        secao('Como trabalhámos', 'How we worked',
-              p('Começámos por um <strong>modelo de ameaças</strong>: cada pessoa escreveu casos de abuso no formato "como atacante, quero X para conseguir Y". Eu escrevi os casos sobre forjar tokens JWT, injeção de SQL nas encomendas e nos utilizadores, dados pessoais no código e a dependência vulnerável.',
+        secao('Como foi feito', 'How we worked',
+              p('O ponto de partida foi um <strong>modelo de ameaças</strong>: cada pessoa escreveu casos de abuso no formato "como atacante, quero X para conseguir Y". Eu escrevi os casos sobre forjar tokens JWT, injeção de SQL nas encomendas e nos utilizadores, dados pessoais no código e a dependência vulnerável.',
                 'We started with a <strong>threat model</strong>: everyone wrote abuse cases in the format "as an attacker, I want X to achieve Y". I wrote the cases on forging JWT tokens, SQL injection in orders and users, personal data in the code and the vulnerable dependency.')
               + p('Escolhemos seis ameaças e escrevemos uma política para cada uma (PS-01 a PS-06). A regra foi simples: cada política tem de ser verificável por um comando.',
                   'We picked six threats and wrote a policy for each (PS-01 to PS-06). The rule was simple: every policy must be checkable by one command.')
@@ -341,7 +341,7 @@ PROJ['api-encomendas'] = dict(
         secao('Decisões técnicas', 'Technical decisions',
               ul([('<b>Segredos fora do código.</b> A aplicação não arranca sem a variável JWT_SECRET; os valores antigos saíram do histórico do Git e foram trocados.',
                    '<b>Secrets out of the code.</b> The app will not start without the JWT_SECRET variable; old values were removed from Git history and rotated.'),
-                  ('<b>Verificação automática, não confiança.</b> gitleaks procura segredos, semgrep procura SQL concatenado, npm audit verifica dependências e testes próprios confirmam o login e o perfil.',
+                  ('<b>Verificação automática, não confiança.</b> gitleaks procura segredos, semgrep procura SQL concatenado, npm audit verifica dependências e testes próprios confirmam o início de sessão e o perfil.',
                    '<b>Automated checks, not trust.</b> gitleaks looks for secrets, semgrep for concatenated SQL, npm audit checks dependencies and our own tests verify login and profile.'),
                   ('<b>Main protegida sem exceções.</b> Só aceita pull requests aprovados e com os testes a passar, também para administradores.',
                    '<b>Protected main, no exceptions.</b> Only approved pull requests with passing tests, administrators included.'),

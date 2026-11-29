@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8524f'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EDS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -87,18 +87,18 @@
         <figure><img src="assets/img/gamecat-catalogo.png" width="800" height="500" alt="Catálogo do GameCat com pesquisa, filtros e capas dos jogos" loading="lazy"><figcaption><span lang="pt">Catálogo com pesquisa e filtros</span><span lang="en">Catalogue with search and filters</span></figcaption></figure>
         <div class="pair">
           <figure><img src="assets/img/gamecat-jogo.png" width="800" height="500" alt="Ficha de um jogo com capa, onde jogar e reviews" loading="lazy"><figcaption><span lang="pt">Ficha do jogo</span><span lang="en">Game page</span></figcaption></figure>
-          <figure><img src="assets/img/gamecat-login.png" width="800" height="500" alt="Página de entrar com passkey e login Google" loading="lazy"><figcaption><span lang="pt">Entrar com passkey ou Google</span><span lang="en">Sign in with passkey or Google</span></figcaption></figure>
+          <figure><img src="assets/img/gamecat-login.png" width="800" height="500" alt="Página de entrar com passkey e início de sessão com Google" loading="lazy"><figcaption><span lang="pt">Entrar com passkey ou Google</span><span lang="en">Sign in with passkey or Google</span></figcaption></figure>
         </div>
       </div>
       <div>
         <h3>GameCat</h3>
         <p class="meta" lang="pt">2026 · Projeto individual · Testes e Qualidade de Software</p>
         <p class="meta" lang="en">2026 · Solo project · Software Testing and Quality</p>
-        <p class="desc" lang="pt">Catálogo de jogos de mobile, PC e consolas, com estúdios, editoras, lojas e reviews da comunidade. Começou como um CRM só de jogos Xbox e continuei-o sozinha até ser um catálogo completo.</p>
+        <p class="desc" lang="pt">Catálogo de jogos para telemóvel, PC e consolas, com estúdios, editoras, lojas e avaliações da comunidade. Começou como um CRM só de jogos Xbox e continuei-o sozinha até ser um catálogo completo.</p>
         <p class="desc" lang="en">A catalogue of mobile, PC and console games, with studios, publishers, stores and community reviews. It started as an Xbox-only CRM and I kept developing it on my own into a full catalogue.</p>
         <ul lang="pt">
           <li>Arquitetura em camadas (Controller → Service / Query), garantida por um teste automático.</li>
-          <li>Contas com 2FA, passkeys e login Google; papéis de utilizador, moderador e administrador.</li>
+          <li>Contas com 2FA, passkeys e início de sessão com Google; papéis de utilizador, moderador e administrador.</li>
           <li>312 testes automáticos (PHPUnit e Playwright) a correr no GitHub Actions.</li>
           <li>API REST, pesquisa rápida com Ctrl+K e página pública de estatísticas.</li>
         </ul>
@@ -125,7 +125,7 @@
           <caption lang="en">Checks the security pipeline runs on every pull request.</caption>
           <thead><tr><th lang="pt">Regra</th><th lang="en">Rule</th><th lang="pt">Como é verificada</th><th lang="en">How it is checked</th></tr></thead>
           <tbody>
-            <tr><td><span lang="pt">O login exige palavra-passe</span><span lang="en">Login requires a password</span></td><td><code>node --test</code></td></tr>
+            <tr><td><span lang="pt">O início de sessão exige palavra-passe</span><span lang="en">Login requires a password</span></td><td><code>node --test</code></td></tr>
             <tr><td><span lang="pt">Sem segredos no código nem no histórico</span><span lang="en">No secrets in code or history</span></td><td><code>gitleaks</code></td></tr>
             <tr><td><span lang="pt">Sem SQL montado por concatenação</span><span lang="en">No SQL built by concatenation</span></td><td><code>semgrep</code></td></tr>
             <tr><td><span lang="pt">O perfil não expõe hash nem NIF</span><span lang="en">Profile never exposes hash or tax ID</span></td><td><code>node --test</code></td></tr>
@@ -293,7 +293,7 @@
       </article>
       <article>
         <h3><span lang="pt">Testes como parte do trabalho</span><span lang="en">Tests as part of the work</span></h3>
-        <p lang="pt">PHPUnit e testes no browser no GameCat, <code>node --test</code> na API. Os testes correm no GitHub Actions a cada alteração.</p>
+        <p lang="pt">PHPUnit e testes no navegador no GameCat, <code>node --test</code> na API. Os testes correm no GitHub Actions a cada alteração.</p>
         <p lang="en">PHPUnit and browser tests in GameCat, <code>node --test</code> in the API. Tests run on GitHub Actions on every change.</p>
         <a href="https://github.com/DanianeSouza/GameCat/tree/main/tests"><span lang="pt">Ver os testes</span><span lang="en">See the tests</span></a>
       </article>

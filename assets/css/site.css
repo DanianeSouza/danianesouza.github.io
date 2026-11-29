@@ -1,6 +1,6 @@
 /* Hallmark · genre: modern-minimal · macrostructure: Split Studio · theme: custom · enrichment: real screenshots · nav: N1b bordered bar · footer: Ft2 inline
  * vibe: "rosa antigo: talco, fumê, rosa nova, marrom rosado" · paper #fcf8f7 · accent #a8524f (rosa nova profundo) · detail #cc827f
- * display: Space Grotesk 600 · body: Inter 400 · mono: JetBrains Mono (detail only)
+ * display: IBM Plex Sans 600 · body: IBM Plex Sans 400 · mono: IBM Plex Mono (dados, código, metadados)
  * axes: light / grotesk-sans / cool · pre-emit critique: P4 H5 E4 S4 R5 V4 */
 :root{
   color-scheme:light dark;
@@ -30,9 +30,9 @@
   --color-meialuz:light-dark(#c6a7ac,#8f6f75);    /* bordas dos cartões em curso */
   --color-meialuz-ink:light-dark(#86626a,#d9bfc4);/* etiquetas em curso */
   --color-marrom:light-dark(#8f5d58,#c9938c);     /* meta e datas */
-  --font-display:"Space Grotesk",system-ui,sans-serif;
-  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --font-display:"IBM Plex Sans",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:104px;
   --radius-sm:6px;--radius-md:10px;
   --ease-out:cubic-bezier(.2,.7,.2,1);
@@ -49,7 +49,7 @@ a{color:var(--color-accent);text-underline-offset:4px;text-decoration-thickness:
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--color-accent);outline-offset:3px;border-radius:4px}
 h1,h2,h3{font-family:var(--font-display);font-style:normal;margin:0;line-height:1.05;text-wrap:balance;overflow-wrap:anywhere;color:var(--color-ink)}
-h1{font-size:clamp(44px,7vw,84px);font-weight:600;letter-spacing:-.035em}
+h1{font-size:clamp(44px,7vw,80px);font-weight:600;letter-spacing:-.03em}
 h2{font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-.025em}
 h3{font-size:clamp(23px,2.4vw,30px);font-weight:600;letter-spacing:-.02em}
 p{margin:0}
@@ -292,3 +292,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:var(--space-md);flex
 .how a{font-weight:600;font-size:15px}
 @media (max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.how{grid-template-columns:minmax(0,1fr)}}
+
+/* polimento: textura técnica no topo, números em mono, capturas com profundidade */
+.hero,.case-hero{position:relative;isolation:isolate}
+.hero::before,.case-hero::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;
+  background-image:radial-gradient(var(--color-meialuz) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgb(0 0 0 / .55) 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,rgb(0 0 0 / .55) 55%,transparent 100%);opacity:.55}
+.kpis dd{font-family:var(--font-mono);font-weight:500;letter-spacing:-.03em}
+.facts dd,.case-facts dd{font-family:var(--font-body);font-weight:500}
+.shots figure,.case-cover img,.video{box-shadow:0 1px 2px rgb(58 37 38 / .05),0 18px 36px -22px rgb(172 119 113 / .45)}
+.project h3{font-size:clamp(26px,2.8vw,34px)}
+.role{font-family:var(--font-mono);font-weight:500;font-size:clamp(16px,1.7vw,19px);letter-spacing:0}
+.sec-head h2,.about h2{position:relative;padding-top:var(--space-md)}
+.sec-head h2::before,.about h2::before{content:"";position:absolute;top:0;left:0;width:40px;height:3px;border-radius:2px;background:var(--color-pink)}
